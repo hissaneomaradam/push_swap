@@ -1,0 +1,65 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_bench.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 12:20:28 by bbenmoui          #+#    #+#             */
+/*   Updated: 2026/12/02 13:14:07 by bbenmoui         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+int	ft_adv(t_listx **ops)
+{
+	if ((*ops)->f == 0)
+		ft_printf(2, "[bench] strategy: Adaptive / O(n2)\n");
+	else if ((*ops)->f > 0 && (*ops)->f < 0.2)
+		ft_printf(2, "[bench] strategy: Adaptive / O(n2)\n");
+	else if ((*ops)->f >= 0.2 && (*ops)->f < 0.5)
+		ft_printf(2, "[bench] strategy: Adaptive / O(n√n)\n");
+	else if ((*ops)->f >= 0.5 && (*ops)->f <= 1)
+		ft_printf(2, "[bench] strategy: Adaptive / O(n log n)\n");
+	return (1);
+}
+
+int	ft_bench(t_listx **ops, t_rsra *rsra)
+{
+	ft_printf(2, "[bench] disorder: %f%%\n", (*ops)->f);
+	if (ft_strcmp((*ops)->selector, "--simple"))
+		ft_printf(2, "[bench] strategy: Simple / O(n2)\n");
+	else if (ft_strcmp((*ops)->selector, "--medium"))
+		ft_printf(2, "[bench] strategy: Medium / O(n√n)\n");
+	else if (ft_strcmp((*ops)->selector, "--complex"))
+		ft_printf(2, "[bench] strategy: Complex / O(n log n)\n");
+	else if (ft_strcmp((*ops)->selector, "--adaptive"))
+		ft_adv(ops);
+	ft_printf(2, "[bench] total_ops: %d\n", (rsra->sa + rsra->sb + rsra->ss
+			+ rsra->pa + rsra->pb
+			+ rsra->ra + rsra->rb + rsra->rr + rsra->rra
+			+ rsra->rrb + rsra->rrr));
+	ft_printf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
+		rsra->sa, rsra->sb, rsra->ss, rsra->pa, rsra->pb);
+	ft_printf(2, "[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
+		rsra->ra, rsra->rb, rsra->rr, rsra->rra, rsra->rrb, rsra->rrr);
+	return (1);
+}
+
+int	ft_bencha(t_listx **ops)
+{
+	ft_printf(2, "[bench] disorder: %f%%\n", (*ops)->f);
+	if (ft_strcmp((*ops)->selector, "--simple"))
+		ft_printf(2, "[bench] strategy: Simple / O(n2)\n");
+	else if (ft_strcmp((*ops)->selector, "--medium"))
+		ft_printf(2, "[bench] strategy: Medium / O(n√n)\n");
+	else if (ft_strcmp((*ops)->selector, "--complex"))
+		ft_printf(2, "[bench] strategy: Complex / O(n log n)\n");
+	else if (ft_strcmp((*ops)->selector, "--adaptive"))
+		ft_adv(ops);
+	ft_printf(2, "[bench] total_ops: 0\n");
+	ft_printf(2, "[bench] sa: 0 sb: 0 ss: 0 pa: 0 pb: 0\n");
+	ft_printf(2, "[bench] ra: 0 rb: 0 rr: 0 rra: 0 rrb: 0 rrr: 0\n");
+	return (1);
+}
