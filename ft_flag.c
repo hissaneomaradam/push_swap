@@ -85,12 +85,14 @@ int	ft_flagch(char **av, int *g, int *d, t_listx **t)
 		(*t)->selector = malloc(10);
 		while (av[*d][++i])
 			(*t)->selector[i] = av[*d][i];
+		(*t)->selector[i] = '\0';
 	}
 	else
 	{
 		(*t)->selector = malloc(10);
 		while (p[++i])
 			(*t)->selector[i] = p[i];
+		(*t)->selector[i] = '\0';
 	}
 	if (*g != -1)
 		(*t)->g = 1;
