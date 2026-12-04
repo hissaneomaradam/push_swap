@@ -19,8 +19,8 @@ int	ft_swap_a(t_list **head, t_rsra *rasa)
 
 	j = 0;
 	h = 0;
-	if (head != NULL && *head != NULL
-		&& rasa != NULL)
+	if (head && *head && (*head)->next
+		&& rasa)
 	{
 		j = (*head)->i;
 		h = (*head)->rank;
@@ -42,8 +42,8 @@ int	ft_swap_b(t_list **head, t_rsra *rasa)
 
 	j = 0;
 	h = 0;
-	if (head != NULL && *head != NULL
-		&& rasa != NULL)
+	if (head && *head && (*head)->next
+		&& rasa)
 	{
 		j = (*head)->i;
 		h = (*head)->rank;
@@ -65,8 +65,8 @@ int	ft_swap_a_and_swap_b(t_list **heada, t_list **headb, t_rsra *rasa)
 
 	j = 0;
 	h = 0;
-	if (heada && *heada && headb
-		&& *headb && rasa)
+	if (heada && *heada && (*heada)->next && headb
+		&& *headb && rasa && (*headb)->next)
 	{
 		j = (*heada)->i;
 		h = (*heada)->rank;
