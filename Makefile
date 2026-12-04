@@ -8,7 +8,7 @@ SRCS	= push_swap.c ft_atoi.c ft_ppppp.c ft_countingthenumberofdigits.c ft_flag.c
 OBJS	= $(SRCS:.c=.o)
 
 CC		= cc
-FLAGS	= -Wall -Wextra -Werror -g
+FLAGS	= -Wall -Wextra -Werror
 RM		= rm -f
 
 all: $(NAME)
