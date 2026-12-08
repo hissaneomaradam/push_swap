@@ -56,7 +56,8 @@ int	main(int ac, char **av)
 	t_list	*time;
 	t_rsra	rsra;
 
-	(void)ac;
+	if (ac < 2)
+		return (0);
 	ops = malloc(sizeof(t_listx) * 1);
 	l = NULL;
 	time = NULL;

@@ -33,6 +33,8 @@ int	ft_chekinea(char **av)
 {
 	if (*av == NULL)
 		return (1);
+	else if (!(*av)[0])
+		return (1);
 	else if (ft_atoiaaaxa(av, 0) == 1)
 		return (0);
 	if (ft_strcmp(av[0], "--simple --bench")
@@ -55,6 +57,8 @@ int	ft_chekinea(char **av)
 int	ft_chekine(char **av)
 {
 	if (*av == NULL)
+		return (1);
+	else if (!(*av)[0])
 		return (1);
 	else if (ft_atoiaaaxa(av, 0) == 1)
 		return (0);
