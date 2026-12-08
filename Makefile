@@ -8,8 +8,8 @@ SRCS	= push_swap.c ft_atoi.c ft_ppppp.c ft_countingthenumberofdigits.c ft_flag.c
 	  ft_putpon_ftdd.c ft_putstr_fd.c ft_putunbr_fd.c
 
 SRCS_BOUNS	= checker_bonus.c ft_atoi_bonus.c ft_countingthenumberofdigits_bonus.c ft_isalpha_bonus.c ft_parametera_bonus.c\
-	  ft_parameterb_bonus.c ft_parameterc_bonus.c ft_push_a_bonus.c ft_ranklist_bonus.c ft_stratx_bonus.c ft_strcmp_bouns.c\
-	  ft_tset_bouns.c get_next_line_bonus.c get_next_line_utils_bonus.c
+	  ft_parameterb_bonus.c ft_parameterc_bonus.c ft_push_a_bonus.c ft_ranklist_bonus.c ft_stratx_bonus.c ft_strcmp_bonus.c\
+	  ft_tset_bonus.c get_next_line_bonus.c get_next_line_utils_bonus.c
 
 OBJS	= $(SRCS:.c=.o)
 
@@ -44,7 +44,7 @@ fclean: clean
 clean_bouns:
 	$(RM) $(OBJS_BOUNS)
 
-fclean_bouns: clean
+fclean_bouns: clean_bouns
 	$(RM) $(NAME_BOUNS)
 	
 re_bounse: fclean_bouns bouns

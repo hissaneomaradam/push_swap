@@ -82,14 +82,14 @@ int	ft_flagch(char **av, int *g, int *d, t_listx **t)
 	p = "--adaptive";
 	if (*d != -1)
 	{
-		(*t)->selector = malloc(10);
+		(*t)->selector = malloc(12);
 		while (av[*d][++i])
 			(*t)->selector[i] = av[*d][i];
 		(*t)->selector[i] = '\0';
 	}
 	else
 	{
-		(*t)->selector = malloc(10);
+		(*t)->selector = malloc(12);
 		while (p[++i])
 			(*t)->selector[i] = p[i];
 		(*t)->selector[i] = '\0';
