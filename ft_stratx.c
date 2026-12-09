@@ -6,60 +6,60 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 10:09:08 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/11/28 10:32:41 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/09 09:54:19 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	exitia(void)
+static void	exit_err(void)
 {
 	write(2, "Error\n", 6);
 	exit(1);
 }
 
-void	exita(void)
+static void	exit_succ(void)
 {
 	exit(0);
 }
 
-float	ft_chickk(t_listx **ops)
+double	ft_disorder_ratio(t_arg_info **ops)
 {
 	int	i;
 	int	j;
-	int	t;
-	int	m;
+	int	total_pairs;
+	int	mistakes;
 
 	i = 0;
-	t = 0;
-	m = 0;
+	total_pairs = 0;
+	mistakes = 0;
 	while (i < (*ops)->size)
 	{
 		j = i + 1;
 		while (j < (*ops)->size)
 		{
-			t++;
-			if ((*ops)->i[i] > (*ops)->i[j])
-				m++;
+			total_pairs++;
+			if ((*ops)->arg_arr[i] > (*ops)->arg_arr[j])
+				mistakes++;
 			j++;
 		}
 		i++;
 	}
-	if (t == 0)
-		t = 1;
-	return (((float)m) / ((float)t));
+	if (total_pairs == 0)
+		total_pairs = 1;
+	return (((double)mistakes) / ((double)total_pairs));
 }
 
-void	ft_free_free(t_listx **ops, t_list **ii, int **l)
+void	ft_free_free(t_arg_info **ops, t_stack **ii, int **l)
 {
-	t_list	*i;
+	t_stack	*i;
 
 	if (l != NULL && *l != NULL)
 		free (*l);
 	if (*ops != NULL)
 	{
-		if ((*ops)->i != NULL)
-			free((*ops)->i);
+		if ((*ops)->arg_arr != NULL)
+			free((*ops)->arg_arr);
 		if ((*ops)->selector != NULL)
 			free((*ops)->selector);
 		free(*ops);
@@ -77,31 +77,31 @@ void	ft_free_free(t_listx **ops, t_list **ii, int **l)
 	}
 }
 
-int	ft_stratx(char **av, t_listx **ops, t_list **ii, t_list **timep)
+int	ft_stratx(char **av, t_arg_info **ops, t_stack **ii, t_stack **tailp)
 {
 	int	*j;
 	int	l;
 
 	l = 0;
 	(*ops)->selector = NULL;
-	(*ops)->i = NULL;
+	(*ops)->arg_arr = NULL;
 	j = NULL;
 	if (ft_check(av, &j, &l, ops) == 0)
 	{
 		ft_free_free(ops, ii, &j);
-		exitia();
+		exit_err();
 	}
 	else
 	{
-		(*ops)->i = j;
+		(*ops)->arg_arr = j;
 		(*ops)->size = l;
-		(*ops)->f = ft_chickk(ops);
-		if ((*ops)->f == 0 && (*ops)->g == 1)
+		(*ops)->disorder_ratio = ft_disorder_ratio(ops);
+		if ((*ops)->disorder_ratio == 0 && (*ops)->bench == 1)
 			ft_bencha(ops);
-		if ((*ops)->f == 0)
-			exita();
+		if ((*ops)->disorder_ratio == 0)
+			exit_succ();
 	}
-	if (ft_ranklist(ops, ii, timep) == 0)
-		exita();
+	if (ft_ranklist(ops, ii, tailp) == 0)
+		exit_succ();
 	return (1);
 }

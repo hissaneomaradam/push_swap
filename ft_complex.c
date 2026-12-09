@@ -6,15 +6,15 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:22:04 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/02 16:54:22 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/09 11:32:29 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_complex(t_list **heap, t_rsra *rsra, t_listx **ops)
+int	ft_complex(t_stack **heap, t_rsra *rsra, t_arg_info **ops)
 {
-	t_list	*stackb;
+	t_stack	*stackb;
 	int		i;
 	int		j;
 	int		a;

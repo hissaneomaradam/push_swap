@@ -1,20 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_push_a_or_b.c                                   :+:      :+:    :+:   */
+/*   ft_push_a.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:28:29 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/02 10:28:32 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/09 09:54:18 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_push_aa(t_list **heada, t_list **headb)
+void	ft_push_aa(t_stack **heada, t_stack **headb)
 {
-	t_list	*head;
+	t_stack	*head;
 
 	head = *headb;
 	if (((*headb)->next == (*headb)->prev) && (*headb)->next == NULL)
@@ -40,9 +40,9 @@ void	ft_push_aa(t_list **heada, t_list **headb)
 	}
 }
 
-int	ft_puhh_aaaaaa(t_list **heada, t_list **headb)
+int	ft_puhh_aaaaaa(t_stack **heada, t_stack **headb)
 {
-	t_list	*head;
+	t_stack	*head;
 
 	head = *headb;
 	if (*heada == NULL && (*headb)->next == (*headb)->prev && (*headb)->next)
@@ -69,9 +69,9 @@ int	ft_puhh_aaaaaa(t_list **heada, t_list **headb)
 	return (1);
 }
 
-int	ft_push_aaaa(t_list **heada, t_list **headb)
+int	ft_push_aaaa(t_stack **heada, t_stack **headb)
 {
-	t_list	*head;
+	t_stack	*head;
 
 	head = *headb;
 	if (*heada == NULL && (*headb)->next == NULL)
@@ -95,7 +95,7 @@ int	ft_push_aaaa(t_list **heada, t_list **headb)
 	return (1);
 }
 
-void	ft_push_aaa(t_list **heada, t_list **headb, t_list *head)
+void	ft_push_aaa(t_stack **heada, t_stack **headb, t_stack *head)
 {
 	if (*heada == NULL && (*headb)->next != (*headb)->prev)
 	{
@@ -122,9 +122,9 @@ void	ft_push_aaa(t_list **heada, t_list **headb, t_list *head)
 		return ;
 }
 
-int	ft_push_ax(t_list **heada, t_list **headb)
+int	ft_push_ax(t_stack **heada, t_stack **headb)
 {
-	t_list	*head;
+	t_stack	*head;
 
 	head = *headb;
 	if (heada && *heada && headb && (*heada)->prev

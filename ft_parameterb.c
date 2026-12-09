@@ -6,13 +6,13 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:09:37 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/02 11:14:41 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/09 09:54:18 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	rotate_a(t_list **heada, t_rsra *rasa)
+int	rotate_a(t_stack **heada, t_rsra *rasa)
 {
 	if (heada && *heada && (*heada)->next && rasa)
 	{
@@ -27,7 +27,7 @@ int	rotate_a(t_list **heada, t_rsra *rasa)
 	}
 }
 
-int	rotate_b(t_list **headb, t_rsra *rasa)
+int	rotate_b(t_stack **headb, t_rsra *rasa)
 {
 	if (headb && *headb && (*headb)->next && rasa)
 	{
@@ -42,7 +42,7 @@ int	rotate_b(t_list **headb, t_rsra *rasa)
 	}
 }
 
-int	rotate_a_and_b(t_list **heada, t_list **headb, t_rsra *rasa)
+int	rotate_a_and_b(t_stack **heada, t_stack **headb, t_rsra *rasa)
 {
 	if (heada && *heada && (*heada)->next && rasa
 		&& headb && *headb && (*headb)->next)
@@ -59,7 +59,7 @@ int	rotate_a_and_b(t_list **heada, t_list **headb, t_rsra *rasa)
 	}
 }
 
-int	reverse_rotate_a(t_list **heada, t_rsra *rasa)
+int	reverse_rotate_a(t_stack **heada, t_rsra *rasa)
 {
 	if (heada && *heada && (*heada)->prev && rasa)
 	{
@@ -74,7 +74,7 @@ int	reverse_rotate_a(t_list **heada, t_rsra *rasa)
 	}
 }
 
-int	reverse_rotate_b(t_list **headb, t_rsra *rasa)
+int	reverse_rotate_b(t_stack **headb, t_rsra *rasa)
 {
 	if (headb && *headb && (*headb)->prev && rasa)
 	{

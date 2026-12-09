@@ -6,13 +6,13 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:09:14 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/02 10:29:05 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/09 09:54:17 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_swap_a(t_list **head, t_rsra *rasa)
+int	ft_swap_a(t_stack **head, t_rsra *rasa)
 {
 	int	j;
 	int	h;
@@ -35,7 +35,7 @@ int	ft_swap_a(t_list **head, t_rsra *rasa)
 	return (0);
 }
 
-int	ft_swap_b(t_list **head, t_rsra *rasa)
+int	ft_swap_b(t_stack **head, t_rsra *rasa)
 {
 	int	j;
 	int	h;
@@ -58,7 +58,7 @@ int	ft_swap_b(t_list **head, t_rsra *rasa)
 	return (0);
 }
 
-int	ft_swap_a_and_swap_b(t_list **heada, t_list **headb, t_rsra *rasa)
+int	ft_swap_a_and_swap_b(t_stack **heada, t_stack **headb, t_rsra *rasa)
 {
 	int	j;
 	int	h;
@@ -87,7 +87,7 @@ int	ft_swap_a_and_swap_b(t_list **heada, t_list **headb, t_rsra *rasa)
 	return (0);
 }
 
-int	ft_push_a(t_list **heada, t_list **headb, t_rsra *rasa)
+int	ft_push_a(t_stack **heada, t_stack **headb, t_rsra *rasa)
 {
 	if (headb != NULL && *headb != NULL && heada != NULL)
 	{
@@ -102,7 +102,7 @@ int	ft_push_a(t_list **heada, t_list **headb, t_rsra *rasa)
 	}
 }
 
-int	ft_push_b(t_list **headb, t_list **heada, t_rsra *rasa)
+int	ft_push_b(t_stack **headb, t_stack **heada, t_rsra *rasa)
 {
 	if (heada != NULL && *heada != NULL && headb != NULL)
 	{

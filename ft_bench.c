@@ -12,22 +12,22 @@
 
 #include "push_swap.h"
 
-int	ft_adv(t_listx **ops)
+int	ft_adv(t_arg_info **ops)
 {
-	if ((*ops)->f == 0)
+	if ((*ops)->disorder_ratio == 0)
 		ft_printf(2, "[bench] strategy: Adaptive / O(n2)\n");
-	else if ((*ops)->f > 0 && (*ops)->f < 0.2)
+	else if ((*ops)->disorder_ratio < 0.2)
 		ft_printf(2, "[bench] strategy: Adaptive / O(n2)\n");
-	else if ((*ops)->f >= 0.2 && (*ops)->f < 0.5)
+	else if ((*ops)->disorder_ratio < 0.5)
 		ft_printf(2, "[bench] strategy: Adaptive / O(n√n)\n");
-	else if ((*ops)->f >= 0.5 && (*ops)->f <= 1)
+	else if ((*ops)->disorder_ratio <= 1)
 		ft_printf(2, "[bench] strategy: Adaptive / O(n log n)\n");
 	return (1);
 }
 
-int	ft_bench(t_listx **ops, t_rsra *rsra)
+int	ft_bench(t_arg_info **ops, t_rsra *rsra)
 {
-	ft_printf(2, "[bench] disorder: %f%%\n", (*ops)->f);
+	ft_printf(2, "[bench] disorder: %f%%\n", (*ops)->disorder_ratio);
 	if (ft_strcmp((*ops)->selector, "--simple"))
 		ft_printf(2, "[bench] strategy: Simple / O(n2)\n");
 	else if (ft_strcmp((*ops)->selector, "--medium"))
@@ -47,9 +47,9 @@ int	ft_bench(t_listx **ops, t_rsra *rsra)
 	return (1);
 }
 
-int	ft_bencha(t_listx **ops)
+int	ft_bencha(t_arg_info **ops)
 {
-	ft_printf(2, "[bench] disorder: %f%%\n", (*ops)->f);
+	ft_printf(2, "[bench] disorder: %f%%\n", (*ops)->disorder_ratio);
 	if (ft_strcmp((*ops)->selector, "--simple"))
 		ft_printf(2, "[bench] strategy: Simple / O(n2)\n");
 	else if (ft_strcmp((*ops)->selector, "--medium"))

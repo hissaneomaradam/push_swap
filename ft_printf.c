@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-int	ft_pritf(int i, const char *str, va_list agrs, int fd)
+int	ft_handle_specifier(int i, const char *str, va_list agrs, int fd)
 {
 	if (str[i] == '%' && str[i + 1] == 'c')
 		return (ft_putchar_fd(va_arg(agrs, int), fd));
@@ -52,7 +52,7 @@ int	ft_printf(int fd, const char *str, ...)
 	va_start (agrs, str);
 	while (str[i])
 	{
-		x = ft_pritf(i, str, agrs, fd);
+		x = ft_handle_specifier(i, str, agrs, fd);
 		if (x == -1)
 		{
 			va_end (agrs);

@@ -73,7 +73,7 @@ static int	ft_flagcheck(char **av, int *g, int *d)
 	return (1);
 }
 
-int	ft_flagch(char **av, int *g, int *d, t_listx **t)
+int	ft_flagch(char **av, int *g, int *d, t_arg_info **t)
 {
 	int		i;
 	char	*p;
@@ -95,13 +95,13 @@ int	ft_flagch(char **av, int *g, int *d, t_listx **t)
 		(*t)->selector[i] = '\0';
 	}
 	if (*g != -1)
-		(*t)->g = 1;
+		(*t)->bench = 1;
 	else
-		(*t)->g = 0;
+		(*t)->bench = 0;
 	return (1);
 }
 
-int	ft_flag(char **av, int *g, int *d, t_listx **t)
+int	ft_flag(char **av, int *g, int *d, t_arg_info **t)
 {
 	int	j;
 	int	f;

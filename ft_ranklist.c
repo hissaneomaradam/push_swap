@@ -6,7 +6,7 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 12:10:07 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/11/28 12:10:10 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/09 09:54:19 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	ft_tfgf(char ***av, int p[])
 	return (0);
 }
 
-int	ft_lstadd_back(t_list **o, t_list **ops, t_list **timep)
+int	ft_lstadd_back(t_stack **o, t_stack **ops, t_stack **tailp)
 {
 	if (*ops == NULL)
 		*ops = *o;
@@ -37,35 +37,35 @@ int	ft_lstadd_back(t_list **o, t_list **ops, t_list **timep)
 	else
 	{
 		(*o)->next = *ops;
-		(*o)->prev = *timep;
-		(*timep)->next = *o;
+		(*o)->prev = *tailp;
+		(*tailp)->next = *o;
 		(*ops)->prev = *o;
 	}
-	*timep = *o;
+	*tailp = *o;
 	return (1);
 }
 
-int	ft_lstnew(int i, t_list **ii, t_list **timep)
+int	ft_lstnew(int i, t_stack **ii, t_stack **tailp)
 {
-	t_list	*o;
+	t_stack	*o;
 
-	o = malloc(sizeof(t_list) * 1);
+	o = malloc(sizeof(t_stack) * 1);
 	if (o == NULL)
 		return (0);
 	o->i = i;
 	o->next = NULL;
 	o->prev = NULL;
-	return (ft_lstadd_back(&o, ii, timep));
+	return (ft_lstadd_back(&o, ii, tailp));
 }
 
-int	ft_ranklist(t_listx **ops, t_list **ii, t_list **timep)
+int	ft_ranklist(t_arg_info **ops, t_stack **ii, t_stack **tailp)
 {
 	int	i;
 
 	i = 0;
 	while ((*ops)->size > i)
 	{
-		if (ft_lstnew((*ops)->i[i], ii, timep) == 0)
+		if (ft_lstnew((*ops)->arg_arr[i], ii, tailp) == 0)
 			return (0);
 		i++;
 	}
