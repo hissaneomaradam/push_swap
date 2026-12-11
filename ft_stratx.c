@@ -6,7 +6,7 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 10:09:08 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/09 09:54:19 by ohissane         ###   ########.fr       */
+/*   Updated: 2026/12/11 03:17:48 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,30 +50,58 @@ double	ft_disorder_ratio(t_arg_info **ops)
 	return (((double)mistakes) / ((double)total_pairs));
 }
 
+// void	ft_free_free(t_arg_info **ops, t_stack **ii, int **l)
+// {
+// 	t_stack	*i;
+//
+// 	if (l != NULL && *l != NULL)
+// 		free (*l);
+// 	if (*ops != NULL)
+// 	{
+// 		if ((*ops)->arg_arr != NULL)
+// 			free((*ops)->arg_arr);
+// 		if ((*ops)->selector != NULL)
+// 			free((*ops)->selector);
+// 		free(*ops);
+// 	}
+// 	if ((*ii))
+// 	{
+// 		if ((*ii)->prev)
+// 			(*ii)->prev->next = NULL;
+// 		while (*ii != NULL)
+// 		{
+// 			i = (*ii)->next;
+// 			free(*ii);
+// 			*ii = i;
+// 		}
+// 	}
+// }
+
 void	ft_free_free(t_arg_info **ops, t_stack **ii, int **l)
 {
 	t_stack	*i;
+	int		count;
 
-	if (l != NULL && *l != NULL)
-		free (*l);
-	if (*ops != NULL)
+	if (l && *l)
+		free(*l);
+	count = 0;
+	if (ops && *ops)
+		count = (*ops)->size;
+	while (ii && *ii && count > 0)
 	{
-		if ((*ops)->arg_arr != NULL)
-			free((*ops)->arg_arr);
-		if ((*ops)->selector != NULL)
-			free((*ops)->selector);
-		free(*ops);
+		i = (*ii)->next;
+		free(*ii);
+		*ii = i;
+		count--;
 	}
-	if ((*ii))
+	if (ii)
+		*ii = NULL;
+	if (ops && *ops)
 	{
-		if ((*ii)->prev)
-			(*ii)->prev->next = NULL;
-		while (*ii != NULL)
-		{
-			i = (*ii)->next;
-			free(*ii);
-			*ii = i;
-		}
+		free((*ops)->arg_arr);
+		free((*ops)->selector);
+		free(*ops);
+		*ops = NULL;
 	}
 }
 

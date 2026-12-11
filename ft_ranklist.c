@@ -69,5 +69,5 @@ int	ft_ranklist(t_arg_info **ops, t_stack **ii, t_stack **tailp)
 			return (0);
 		i++;
 	}
-	return (1);
+	return (ft_rankii(*ii, ops));
 }
