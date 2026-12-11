@@ -94,5 +94,6 @@ int		reverse_rotate_a(t_stack **heada, t_rsra *rasa);
 int		reverse_rotate_b(t_stack **headb, t_rsra *rasa);
 int		ft_push_ax(t_stack **heada, t_stack **headb);
 int		reverse_rotate_a_and_b(t_stack **heada, t_stack **headb, t_rsra *rasa);
+int		ft_simple(t_stack **a, t_stack **b, t_rsra *ops, int size);
 
 #endif
