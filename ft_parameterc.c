@@ -6,7 +6,7 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:09:26 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/09 11:15:39 by ohissane         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:07:33 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,6 +130,7 @@ int	ft_rankii(t_stack *heada, t_arg_info **ops)
 			j++;
 		}
 		fd->rank = s;
+		ft_printf(1, "rank %d\n", fd->rank);
 		i++;
 		fd = fd->next;
 	}
