@@ -64,6 +64,5 @@ int	main(int ac, char **av)
 	{
 		ft_choose(&ops, &l, &tail, &rsra);
 	}
-	ft_printf(1, "size %d", ops->size);
 	ft_free_free(&ops, &l, NULL);
 }
