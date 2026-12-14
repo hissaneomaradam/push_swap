@@ -77,36 +77,7 @@ int	ft_chekine(char **av)
 		return (1);
 	return (0);
 }
-// int	ft_rankii(t_stack *heada, t_arg_info **ops)
-// {
-// 	t_stack	*fd;
-// 	t_stack	*tmp;
-// 	int		i;
-// 	int		j;
-// 	int		s;
-//
-// 	i = 0;
-// 	fd = heada;
-// 	if (heada == NULL)
-// 		return (0);
-// 	while ((*ops)->size > i)
-// 	{
-// 		j = 0;
-// 		s = 0;
-// 		tmp = heada;
-// 		while ((*ops)->size > j)
-// 		{
-// 			if (fd->i > tmp->i)
-// 				s++;
-// 			tmp = tmp->next;
-// 			j++;
-// 		}
-// 		fd->rank = s;
-// 		fd = fd->next;
-// 		i++;
-// 	}
-// 	return (1);
-// }
+
 int	ft_rankii(t_stack *heada, t_arg_info **ops)
 {
 	t_stack	*fd;
@@ -130,7 +101,6 @@ int	ft_rankii(t_stack *heada, t_arg_info **ops)
 			j++;
 		}
 		fd->rank = s;
-		ft_printf(1, "rank %d\n", fd->rank);
 		i++;
 		fd = fd->next;
 	}
