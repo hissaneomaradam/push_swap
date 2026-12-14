@@ -33,8 +33,8 @@ int	ft_choose(t_arg_info **ops, t_stack **l, t_stack **tail, t_rsra *rsra)
 	(void)tail;
 	if ((*ops)->selector != NULL)
 	{
-		// if (ft_strcmp((*ops)->selector, "--simple"))
-		// 	ft_simple(l, tail, rsra, (*ops)->size);
+		if (ft_strcmp((*ops)->selector, "--simple"))
+			ft_simple(l, rsra);
 //		if (ft_strcmp((*ops)->selector, "--medium"))
 //			ft_medium(l, tail, rsra);
 		if (ft_strcmp((*ops)->selector, "--complex"))
@@ -64,5 +64,6 @@ int	main(int ac, char **av)
 	{
 		ft_choose(&ops, &l, &tail, &rsra);
 	}
+	ft_printf(1, "size %d", ops->size);
 	ft_free_free(&ops, &l, NULL);
 }
