@@ -12,15 +12,15 @@
 
 #include "push_swap.h"
 
-int	reverse_rotate_a_and_b(t_stack **heada, t_stack **headb, t_rsra *rasa)
+int	reverse_rotate_a_and_b(t_stack **heada, t_stack **headb, t_rsra *rsra)
 {
-	if (heada && *heada && (*heada)->prev && rasa
+	if (heada && *heada && (*heada)->prev && rsra
 		&& headb && *headb && (*headb)->prev)
 	{
 		(*heada) = (*heada)->prev;
 		(*headb) = (*headb)->prev;
 		ft_printf(1, "rrr\n");
-		(rasa)->rrr += 1;
+		(rsra)->rrr += 1;
 		return (1);
 	}
 	else

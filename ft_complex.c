@@ -3,40 +3,63 @@
 /*                                                        :::      ::::::::   */
 /*   ft_complex.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 15:22:04 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/09 11:32:29 by ohissane         ###   ########.fr       */
+/*   Created: 2026/12/15 16:09:30 by ohissane          #+#    #+#             */
+/*   Updated: 2026/12/15 16:09:30 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_complex(t_stack **heap, t_rsra *rsra, t_arg_info **ops)
+static void	radix_pass(t_stack **stack_a, t_stack **stack_b,
+		t_rsra *rsra, int bit)
 {
-	t_stack	*stackb;
-	int		i;
-	int		j;
-	int		a;
+	int	j;
+	int	size;
 
-	stackb = NULL;
-	a = 0;
-	i = ft_getbit((*ops)->size);
-	ft_rankii(*heap, ops);
-	while (i > a)
+	size = ft_stack_size(*stack_a);
+	j = 0;
+	while (j++ < size)
 	{
-		j = 0;
-		while ((*ops)->size > j)
-		{
-			if (((*heap)->rank >> a & 1) == 0)
-				ft_push_b(&stackb, heap, rsra);
-			else
-				rotate_a(heap, rsra);
-			j++;
-		}
-		while ((stackb) != NULL)
-			ft_push_a(heap, &stackb, rsra);
-		a++;
+		if (((*stack_a)->rank >> bit & 1) == 0)
+			ft_push_b(stack_b, stack_a, rsra);
+		else
+			rotate_a(stack_a, rsra);
+	}
+	while (*stack_b)
+		ft_push_a(stack_a, stack_b, rsra);
+}
+
+static int	ft_complex_n(t_stack **stack_a, t_rsra *rsra, t_arg_info **ops)
+{
+	if ((*ops)->size == 2)
+	{
+		ft_swap_a(stack_a, rsra);
+	}
+	else if ((*ops)->size == 3)
+	{
+		sort_three(stack_a, rsra);
+	}
+	return (1);
+}
+
+int	ft_complex(t_stack **stack_a, t_rsra *rsra, t_arg_info **ops)
+{
+	t_stack	*stack_b;
+	int		bits;
+	int		bit;
+
+	stack_b = NULL;
+	if ((*ops)->size <= 3)
+		return (ft_complex_n(stack_a, rsra, ops));
+	ft_rankii(*stack_a, ops);
+	bits = ft_getbit((*ops)->size);
+	bit = 0;
+	while (bit < bits)
+	{
+		radix_pass(stack_a, &stack_b, rsra, bit);
+		bit++;
 	}
 	return (1);
 }
