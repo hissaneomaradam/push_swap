@@ -98,6 +98,8 @@ int		ft_simple(t_stack **a, t_rsra *ops);
 int		ft_stack_size(t_stack *stack);
 int		merge_a(t_stack **stack_a, t_stack **stack_b, t_rsra *rasa);
 void	rotate_to_max(t_stack **stack_b, t_rsra *rasa);
+int		pushb_first_two(t_stack **stack_a, t_stack **stack_b, t_rsra *rasa);
 void	get_min_max(t_stack *stack, int *min, int *max);
+void	ft_free_free(t_arg_info **ops, t_stack **ii, int **l);
 
 #endif

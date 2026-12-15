@@ -1,16 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   simple_funcs.c                                     :+:      :+:    :+:   */
+/*   ft_simple_funcs.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 11:40:43 by ohissane          #+#    #+#             */
-/*   Updated: 2026/12/14 11:40:43 by ohissane         ###   ########.fr       */
+/*   Created: 2026/12/15 12:55:31 by ohissane          #+#    #+#             */
+/*   Updated: 2026/12/15 12:55:31 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	pushb_first_two(t_stack **stack_a, t_stack **stack_b, t_rsra *rasa)
+{
+	if (!stack_a || !*stack_a || !stack_b || !rasa)
+		return (0);
+	ft_push_b(stack_b, stack_a, rasa);
+	if (*stack_a)
+		ft_push_b(stack_b, stack_a, rasa);
+	if (*stack_b && (*stack_b)->next
+		&& (*stack_b)->rank < (*stack_b)->next->rank)
+		ft_swap_b(stack_b, rasa);
+	return (1);
+}
 
 void	get_min_max(t_stack *stack, int *min, int *max)
 {
