@@ -70,7 +70,7 @@ static int	find_next_rank(t_stack *stack, int rank)
 	return (target);
 }
 
-static void	rotate_to_rank(t_stack **stack_a, int rank, t_rsra *rasa)
+static void	rotate_to_rank(t_stack **stack_a, int rank, t_rsra *rsra)
 {
 	int		size;
 	int		pos;
@@ -87,26 +87,26 @@ static void	rotate_to_rank(t_stack **stack_a, int rank, t_rsra *rasa)
 	if (pos <= size / 2)
 	{
 		while (pos-- > 0)
-			rotate_a(stack_a, rasa);
+			rotate_a(stack_a, rsra);
 	}
 	else
 	{
 		pos = size - pos;
 		while (pos-- > 0)
-			reverse_rotate_a(stack_a, rasa);
+			reverse_rotate_a(stack_a, rsra);
 	}
 }
 
-int	merge_a(t_stack **stack_a, t_stack **stack_b, t_rsra *rasa)
+int	merge_a(t_stack **stack_a, t_stack **stack_b, t_rsra *rsra)
 {
 	int	target;
 
 	while (*stack_b)
 	{
 		target = find_next_rank(*stack_a, (*stack_b)->rank);
-		rotate_to_rank(stack_a, target, rasa);
-		ft_push_a(stack_a, stack_b, rasa);
+		rotate_to_rank(stack_a, target, rsra);
+		ft_push_a(stack_a, stack_b, rsra);
 	}
-	rotate_to_rank(stack_a, 0, rasa);
+	rotate_to_rank(stack_a, 0, rsra);
 	return (1);
 }

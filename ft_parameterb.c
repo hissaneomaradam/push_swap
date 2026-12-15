@@ -12,13 +12,13 @@
 
 #include "push_swap.h"
 
-int	rotate_a(t_stack **heada, t_rsra *rasa)
+int	rotate_a(t_stack **heada, t_rsra *rsra)
 {
-	if (heada && *heada && (*heada)->next && rasa)
+	if (heada && *heada && (*heada)->next && rsra)
 	{
 		(*heada) = (*heada)->next;
 		ft_printf(1, "ra\n");
-		(rasa)->ra += 1;
+		(rsra)->ra += 1;
 		return (1);
 	}
 	else
@@ -27,13 +27,13 @@ int	rotate_a(t_stack **heada, t_rsra *rasa)
 	}
 }
 
-int	rotate_b(t_stack **headb, t_rsra *rasa)
+int	rotate_b(t_stack **headb, t_rsra *rsra)
 {
-	if (headb && *headb && (*headb)->next && rasa)
+	if (headb && *headb && (*headb)->next && rsra)
 	{
 		(*headb) = (*headb)->next;
 		ft_printf(1, "rb\n");
-		(rasa)->rb += 1;
+		(rsra)->rb += 1;
 		return (1);
 	}
 	else
@@ -42,15 +42,15 @@ int	rotate_b(t_stack **headb, t_rsra *rasa)
 	}
 }
 
-int	rotate_a_and_b(t_stack **heada, t_stack **headb, t_rsra *rasa)
+int	rotate_a_and_b(t_stack **heada, t_stack **headb, t_rsra *rsra)
 {
-	if (heada && *heada && (*heada)->next && rasa
+	if (heada && *heada && (*heada)->next && rsra
 		&& headb && *headb && (*headb)->next)
 	{
 		(*heada) = (*heada)->next;
 		(*headb) = (*headb)->next;
 		ft_printf(1, "rr\n");
-		(rasa)->rr += 1;
+		(rsra)->rr += 1;
 		return (1);
 	}
 	else
@@ -59,13 +59,13 @@ int	rotate_a_and_b(t_stack **heada, t_stack **headb, t_rsra *rasa)
 	}
 }
 
-int	reverse_rotate_a(t_stack **heada, t_rsra *rasa)
+int	reverse_rotate_a(t_stack **heada, t_rsra *rsra)
 {
-	if (heada && *heada && (*heada)->prev && rasa)
+	if (heada && *heada && (*heada)->prev && rsra)
 	{
 		(*heada) = (*heada)->prev;
 		ft_printf(1, "rra\n");
-		(rasa)->rra += 1;
+		(rsra)->rra += 1;
 		return (1);
 	}
 	else
@@ -74,13 +74,13 @@ int	reverse_rotate_a(t_stack **heada, t_rsra *rasa)
 	}
 }
 
-int	reverse_rotate_b(t_stack **headb, t_rsra *rasa)
+int	reverse_rotate_b(t_stack **headb, t_rsra *rsra)
 {
-	if (headb && *headb && (*headb)->prev && rasa)
+	if (headb && *headb && (*headb)->prev && rsra)
 	{
 		(*headb) = (*headb)->prev;
 		ft_printf(1, "rrb\n");
-		(rasa)->rrb += 1;
+		(rsra)->rrb += 1;
 		return (1);
 	}
 	else
