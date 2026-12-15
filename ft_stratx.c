@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_stratx.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/28 10:09:08 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/11 03:17:48 by ohissane         ###   ########.fr       */
+/*   Created: 2026/12/15 12:49:05 by ohissane          #+#    #+#             */
+/*   Updated: 2026/12/15 12:49:05 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,61 +48,6 @@ double	ft_disorder_ratio(t_arg_info **ops)
 	if (total_pairs == 0)
 		total_pairs = 1;
 	return (((double)mistakes) / ((double)total_pairs));
-}
-
-// void	ft_free_free(t_arg_info **ops, t_stack **ii, int **l)
-// {
-// 	t_stack	*i;
-//
-// 	if (l != NULL && *l != NULL)
-// 		free (*l);
-// 	if (*ops != NULL)
-// 	{
-// 		if ((*ops)->arg_arr != NULL)
-// 			free((*ops)->arg_arr);
-// 		if ((*ops)->selector != NULL)
-// 			free((*ops)->selector);
-// 		free(*ops);
-// 	}
-// 	if ((*ii))
-// 	{
-// 		if ((*ii)->prev)
-// 			(*ii)->prev->next = NULL;
-// 		while (*ii != NULL)
-// 		{
-// 			i = (*ii)->next;
-// 			free(*ii);
-// 			*ii = i;
-// 		}
-// 	}
-// }
-
-void	ft_free_free(t_arg_info **ops, t_stack **ii, int **l)
-{
-	t_stack	*i;
-	int		count;
-
-	if (l && *l)
-		free(*l);
-	count = 0;
-	if (ops && *ops)
-		count = (*ops)->size;
-	while (ii && *ii && count > 0)
-	{
-		i = (*ii)->next;
-		free(*ii);
-		*ii = i;
-		count--;
-	}
-	if (ii)
-		*ii = NULL;
-	if (ops && *ops)
-	{
-		free((*ops)->arg_arr);
-		free((*ops)->selector);
-		free(*ops);
-		*ops = NULL;
-	}
 }
 
 int	ft_stratx(char **av, t_arg_info **ops, t_stack **ii, t_stack **tailp)

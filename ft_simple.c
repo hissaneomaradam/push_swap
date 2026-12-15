@@ -12,19 +12,6 @@
 
 #include "push_swap.h"
 
-static int	pushb_first_two(t_stack **stack_a, t_stack **stack_b, t_rsra *rasa)
-{
-	if (!stack_a || !*stack_a || !stack_b || !rasa)
-		return (0);
-	ft_push_b(stack_b, stack_a, rasa);
-	if (*stack_a)
-		ft_push_b(stack_b, stack_a, rasa);
-	if (*stack_b && (*stack_b)->next
-		&& (*stack_b)->rank < (*stack_b)->next->rank)
-		ft_swap_b(stack_b, rasa);
-	return (1);
-}
-
 static int	in_pos(t_stack *curr, int rank)
 {
 	if (curr->rank > rank && curr->next->rank < rank)
@@ -32,13 +19,26 @@ static int	in_pos(t_stack *curr, int rank)
 	return (0);
 }
 
+static int	rotate_to_insert(t_stack **stack_b, int rank, t_rsra *rasa)
+{
+	int	size;
+	int	i;
+
+	size = ft_stack_size(*stack_b);
+	i = 0;
+	while (i < size && !in_pos(*stack_b, rank))
+	{
+		rotate_b(stack_b, rasa);
+		i++;
+	}
+	return (i < size);
+}
+
 static int	insert_b(t_stack **stack_a, t_stack **stack_b, t_rsra *rasa)
 {
 	int	rank;
 	int	min;
 	int	max;
-	int	size;
-	int	i;
 
 	if (!stack_a || !*stack_a || !stack_b || !*stack_b || !rasa)
 		return (0);
@@ -46,14 +46,9 @@ static int	insert_b(t_stack **stack_a, t_stack **stack_b, t_rsra *rasa)
 	get_min_max(*stack_b, &min, &max);
 	if (rank < min || rank > max)
 		rotate_to_max(stack_b, rasa);
-	else
+	else if (!rotate_to_insert(stack_b, rank, rasa))
 	{
-		size = ft_stack_size(*stack_b);
-		i = 0;
-		while (i++ < size && !in_pos(*stack_b, rank))
-			rotate_b(stack_b, rasa);
-		if (i == size)
-			return (0);
+		return (0);
 	}
 	ft_push_b(stack_b, stack_a, rasa);
 	return (1);
