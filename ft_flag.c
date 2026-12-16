@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_flag.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 15:24:12 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/11/27 15:25:15 by bbenmoui         ###   ########.fr       */
+/*   Created: 2026/12/16 12:18:32 by ohissane          #+#    #+#             */
+/*   Updated: 2026/12/16 12:18:32 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ int	ft_flagch(char **av, int *g, int *d, t_arg_info **t)
 	p = "--adaptive";
 	if (*d != -1)
 	{
-		(*t)->selector = malloc(10);
+		(*t)->selector = malloc(11);
 		while (av[*d][++i])
 			(*t)->selector[i] = av[*d][i];
 		(*t)->selector[i] = '\0';

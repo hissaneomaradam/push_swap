@@ -54,7 +54,7 @@ int		ft_atoiaaaxa(char **str, long d);
 int		ft_putnbrf_fd(double nb, int fd);
 int		ft_printf(int fd, const char *str, ...);
 int		ft_adaptive(t_arg_info **ops, t_stack **l,
-			t_stack **tail, t_rsra *rsra);
+			t_rsra *rsra);
 int		ft_rankii(t_stack *heada, t_arg_info **ops);
 int		ft_chekine(char **av);
 int		ft_getbit(int size);
@@ -104,5 +104,15 @@ void	get_min_max(t_stack *stack, int *min, int *max);
 void	ft_free_free(t_arg_info **ops, t_stack **ii, int **l);
 int		in_pos(t_stack *curr, int rank);
 void	sort_three(t_stack **stack_a, t_rsra *rsra);
+int		calculate_chunks(int size);
+int		chunk_size(int size, int chunks);
+void	push_chunks(t_stack **stack_a, t_stack **stack_b,
+			t_rsra *rsra, int size);
+void	get_chunk_bounds(int chunk_index, int size, int *min, int *max);
+int		is_in_chunk(t_stack *stack, int min, int max);
+int		get_max_pos(t_stack *stack, int size);
+int		ft_medium(t_stack **stack_a, t_rsra *rsra);
+void	push_chunks(t_stack **stack_a, t_stack **stack_b, t_rsra *rsra,
+			int size);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_bench.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 12:20:28 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/02 13:14:07 by bbenmoui         ###   ########.fr       */
+/*   Created: 2026/12/16 10:17:19 by ohissane          #+#    #+#             */
+/*   Updated: 2026/12/16 10:17:19 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	ft_bench(t_arg_info **ops, t_rsra *rsra)
 {
 	ft_printf(2, "[bench] disorder: %f%%\n", (*ops)->disorder_ratio);
 	if (ft_strcmp((*ops)->selector, "--simple"))
-		ft_printf(2, "[bench] strategy: Simple / O(n2)\n");
+		ft_printf(2, "[bench] strategy: Simple / O(n^2)\n");
 	else if (ft_strcmp((*ops)->selector, "--medium"))
 		ft_printf(2, "[bench] strategy: Medium / O(n√n)\n");
 	else if (ft_strcmp((*ops)->selector, "--complex"))

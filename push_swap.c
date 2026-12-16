@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-int	ft_rasr(t_rsra *ra)
+static int	ft_rasr(t_rsra *ra)
 {
 	(ra)->sa = 0;
 	(ra)->sb = 0;
@@ -28,22 +28,21 @@ int	ft_rasr(t_rsra *ra)
 	return (1);
 }
 
-int	ft_choose(t_arg_info **ops, t_stack **l, t_stack **tail, t_rsra *rsra)
+static int	ft_choose(t_arg_info **ops, t_stack **l, t_rsra *rsra)
 {
-	(void)tail;
 	if ((*ops)->selector != NULL)
 	{
 		if (ft_strcmp((*ops)->selector, "--simple"))
 			ft_simple(l, rsra);
-//		if (ft_strcmp((*ops)->selector, "--medium"))
-//			ft_medium(l, tail, rsra);
+		if (ft_strcmp((*ops)->selector, "--medium"))
+			ft_medium(l, rsra);
 		if (ft_strcmp((*ops)->selector, "--complex"))
 			ft_complex(l, rsra, ops);
 		if (ft_strcmp((*ops)->selector, "--adaptive"))
-			ft_adaptive(ops, l, tail, rsra);
+			ft_adaptive(ops, l, rsra);
 	}
 	else
-		ft_adaptive(ops, l, tail, rsra);
+		ft_adaptive(ops, l, rsra);
 	if ((*ops)->bench == 1)
 		ft_bench(ops, rsra);
 	return (1);
@@ -62,7 +61,7 @@ int	main(int ac, char **av)
 	tail = NULL;
 	if (ft_stratx(++av, &ops, &l, &tail) == 1 && ft_rasr(&rsra) == 1)
 	{
-		ft_choose(&ops, &l, &tail, &rsra);
+		ft_choose(&ops, &l, &rsra);
 	}
 	ft_free_free(&ops, &l, NULL);
 }
