@@ -38,11 +38,12 @@ static int	get_min_rank(t_stack *stack, int size)
 
 	min = stack->rank;
 	i = 0;
-	while (i++ < size)
+	while (i < size)
 	{
 		if (stack->rank < min)
 			min = stack->rank;
 		stack = stack->next;
+		i++;
 	}
 	return (min);
 }

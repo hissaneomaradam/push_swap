@@ -12,13 +12,12 @@
 
 #include "push_swap.h"
 
-int	ft_adaptive(t_arg_info **ops, t_stack **l, t_stack **tail, t_rsra *rsra)
+int	ft_adaptive(t_arg_info **ops, t_stack **l, t_rsra *rsra)
 {
-	(void)tail;
 	if ((*ops)->disorder_ratio < 0.2)
 		return (ft_simple(l, rsra));
-//	else if ((*ops)->disorder_ratio < 0.5)
-//		return (ft_medium(l, tail, rsra));
+	else if ((*ops)->disorder_ratio < 0.5)
+		return (ft_medium(l, rsra));
 	if ((*ops)->disorder_ratio >= 0.5 && (*ops)->disorder_ratio <= 1)
 		return (ft_complex(l, rsra, ops));
 	return (0);
