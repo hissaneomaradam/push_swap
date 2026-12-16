@@ -15,9 +15,9 @@
 int	ft_adv(t_arg_info **ops)
 {
 	if ((*ops)->disorder_ratio == 0)
-		ft_printf(2, "[bench] strategy: Adaptive / O(n2)\n");
+		ft_printf(2, "[bench] strategy: Adaptive / O(n^2)\n");
 	else if ((*ops)->disorder_ratio < 0.2)
-		ft_printf(2, "[bench] strategy: Adaptive / O(n2)\n");
+		ft_printf(2, "[bench] strategy: Adaptive / O(n^2)\n");
 	else if ((*ops)->disorder_ratio < 0.5)
 		ft_printf(2, "[bench] strategy: Adaptive / O(n√n)\n");
 	else if ((*ops)->disorder_ratio <= 1)
