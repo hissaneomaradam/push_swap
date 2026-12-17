@@ -50,30 +50,3 @@ int	is_in_chunk(t_stack *stack, int min, int max)
 		return (1);
 	return (0);
 }
-
-void	push_chunks(t_stack **stack_a, t_stack **stack_b, t_rsra *rsra,
-		int size)
-{
-	int	chunks;
-	int	chunk_index;
-	int	min;
-	int	max;
-	int	pushed;
-
-	chunks = calculate_chunks(size);
-	chunk_index = 0;
-	while (chunk_index < chunks)
-	{
-		get_chunk_bounds(chunk_index, size, &min, &max);
-		pushed = ft_stack_size(*stack_a);
-		while (pushed > 0 && *stack_a)
-		{
-			if (is_in_chunk(*stack_a, min, max))
-				ft_push_b(stack_b, stack_a, rsra);
-			else
-				rotate_a(stack_a, rsra);
-			pushed--;
-		}
-		chunk_index++;
-	}
-}
