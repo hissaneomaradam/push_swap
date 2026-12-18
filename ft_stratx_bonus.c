@@ -23,7 +23,7 @@ void	exita(void)
 	exit(0);
 }
 
-float	ft_chickk(t_listx **ops)
+float	is_stack_sortedk(t_listx **ops)
 {
 	int	i;
 	int	j;
@@ -95,7 +95,7 @@ int	ft_stratx(char **av, t_listx **ops, t_list **ii, t_list **timep)
 	{
 		(*ops)->i = j;
 		(*ops)->size = l;
-		(*ops)->f = ft_chickk(ops);
+		(*ops)->f = is_stack_sortedk(ops);
 	}
 	if (ft_ranklist(ops, ii, timep) == 0)
 		exita();

@@ -46,11 +46,11 @@ typedef struct s_list
 }	t_list;
 
 size_t	ft_strlen(char *str);
-int		ft_test(t_list **test);
+int		run_checker(t_list **test);
 int		ft_stratx(char **av, t_listx **ops, t_list **ii, t_list **timep);
 int		ft_strcmp(char *s1, char *s2);
 char	*newlinexx(char *str);
-void		ft_free_free(t_listx **ops, t_list **ii, int **l);
+void	ft_free_free(t_listx **ops, t_list **ii, int **l);
 int		ft_check(char **av, int **j, int *l);
 int		ft_atoix(char **str, int *a);
 int		ft_isalpha(int c);

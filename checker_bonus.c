@@ -14,7 +14,7 @@
 
 int	ft_choose(t_list **l)
 {
-	if (ft_test(l) == 1)
+	if (run_checker(l) == 1)
 	{
 		write(1, "OK", 2);
 		return (1);

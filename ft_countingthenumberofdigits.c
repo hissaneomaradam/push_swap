@@ -40,7 +40,7 @@ int	ft_checkcountmalloc(int **j, int *a, int g, int i)
 	return (1);
 }
 
-int	ft_chickckck(int p[], char ***av)
+int	is_stack_sortedckck(int p[], char ***av)
 {
 	if (**av == NULL)
 		return (1);
@@ -93,7 +93,7 @@ int	ft_countingthenumberofdigits(char **av, int *l, int **j, int p[])
 			(*j)[g++] = i;
 			p[3] = ft_checkcountmalloc(j, &a, g, 0);
 		}
-		else if (ft_chickckck(p, &av) == 0 || p[3] == 0)
+		else if (is_stack_sortedckck(p, &av) == 0 || p[3] == 0)
 			return (0);
 	}
 }

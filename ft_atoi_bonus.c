@@ -59,7 +59,7 @@ int	ft_atoi(char **str, int *a, long d)
 	return (1);
 }
 
-	int	ft_atoix(char **str, int *a)
+int	ft_atoix(char **str, int *a)
 {
 	if (*str == NULL)
 		return (0);
