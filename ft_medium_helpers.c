@@ -17,6 +17,8 @@ static int	count_in_chunk(t_stack *stack, int min, int max)
 	t_stack	*start;
 	int		count;
 
+	if (!stack)
+		return (0);
 	count = 0;
 	start = stack;
 	while (1)
