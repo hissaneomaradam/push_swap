@@ -6,7 +6,7 @@
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 12:22:17 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/11/03 11:45:38 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/09 10:49:22 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	ft_putunbr_fd(unsigned int nb, int fd)
 	return (ft_puy(nb, x, y, fd));
 }
 
-int	ft_putnbrf_fd(float nb, int fd)
+int	ft_putnbrf_fd(double nb, int fd)
 {
 	int	before;
 	int	after;

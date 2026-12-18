@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_flag.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 15:24:12 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/11/27 15:25:15 by bbenmoui         ###   ########.fr       */
+/*   Created: 2026/12/16 12:18:32 by ohissane          #+#    #+#             */
+/*   Updated: 2026/12/16 12:18:32 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ static int	ft_flagcheck(char **av, int *g, int *d)
 	return (1);
 }
 
-int	ft_flagch(char **av, int *g, int *d, t_listx **t)
+int	ft_flagch(char **av, int *g, int *d, t_arg_info **t)
 {
 	int		i;
 	char	*p;
@@ -82,7 +82,7 @@ int	ft_flagch(char **av, int *g, int *d, t_listx **t)
 	p = "--adaptive";
 	if (*d != -1)
 	{
-		(*t)->selector = malloc(12);
+		(*t)->selector = malloc(11);
 		while (av[*d][++i])
 			(*t)->selector[i] = av[*d][i];
 		(*t)->selector[i] = '\0';
@@ -95,13 +95,13 @@ int	ft_flagch(char **av, int *g, int *d, t_listx **t)
 		(*t)->selector[i] = '\0';
 	}
 	if (*g != -1)
-		(*t)->g = 1;
+		(*t)->bench = 1;
 	else
-		(*t)->g = 0;
+		(*t)->bench = 0;
 	return (1);
 }
 
-int	ft_flag(char **av, int *g, int *d, t_listx **t)
+int	ft_flag(char **av, int *g, int *d, t_arg_info **t)
 {
 	int	j;
 	int	f;

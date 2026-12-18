@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	ft_flagcheck(char **av, int *d, t_listx **t)
+static int	ft_flagcheck(char **av, int *d, t_arg_info **t)
 {
 	char	**p;
 
@@ -26,9 +26,9 @@ static int	ft_flagcheck(char **av, int *d, t_listx **t)
 	else
 		(*t)->selector = NULL;
 	if (*d != -1)
-		(*t)->g = 1;
+		(*t)->bench = 1;
 	else
-		(*t)->g = 0;
+		(*t)->bench = 0;
 	if (av[*d + 1] == NULL)
 		return (1);
 	else if (*d == 0)
@@ -37,7 +37,7 @@ static int	ft_flagcheck(char **av, int *d, t_listx **t)
 		return (0);
 }
 
-int	ft_flagcheckx(char **av, int *d, t_listx **t)
+int	ft_flagcheckx(char **av, int *d, t_arg_info **t)
 {
 	char	**p;
 
@@ -51,9 +51,9 @@ int	ft_flagcheckx(char **av, int *d, t_listx **t)
 	else
 		(*t)->selector = NULL;
 	if (*d != -1)
-		(*t)->g = 1;
+		(*t)->bench = 1;
 	else
-		(*t)->g = 0;
+		(*t)->bench = 0;
 	if (av[*d + 1] == NULL)
 		return (1);
 	else if (*d == 0)
@@ -62,7 +62,7 @@ int	ft_flagcheckx(char **av, int *d, t_listx **t)
 		return (0);
 }
 
-int	ft_flagsplit(char **av, int *g, int *d, t_listx **t)
+int	ft_flagsplit(char **av, int *g, int *d, t_arg_info **t)
 {
 	int	j;
 	int	f;
@@ -91,7 +91,7 @@ int	ft_flagsplit(char **av, int *g, int *d, t_listx **t)
 	return (0);
 }
 
-int	ft_flagsplitx(char **av, int *g, int *d, t_listx **t)
+int	ft_flagsplitx(char **av, int *g, int *d, t_arg_info **t)
 {
 	int	j;
 	int	f;

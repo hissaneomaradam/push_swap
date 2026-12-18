@@ -1,152 +1,55 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_push_a_or_b.c                                   :+:      :+:    :+:   */
+/*   ft_push_a.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 10:28:29 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/02 10:28:32 by bbenmoui         ###   ########.fr       */
+/*   Created: 2026/12/16 12:10:24 by ohissane          #+#    #+#             */
+/*   Updated: 2026/12/16 12:10:24 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_push_aa(t_list **heada, t_list **headb)
+static void	remove_from_b(t_stack **headb, t_stack *node)
 {
-	t_list	*head;
-
-	head = *headb;
-	if (((*headb)->next == (*headb)->prev) && (*headb)->next == NULL)
+	if (node->next == node)
+		*headb = NULL;
+	else
 	{
-		(*headb) = NULL;
-		head->next = (*heada);
-		head->prev = (*heada)->prev;
-		(*heada)->prev->next = head;
-		(*heada)->prev = head;
-		(*heada) = head;
-	}
-	else if ((*heada != NULL && (*heada)->next != NULL) && headb
-		&& *headb && ((*headb)->next != (*headb)->prev))
-	{
-		(*headb) = head->next;
-		(*headb)->prev = head->prev;
-		(*headb)->prev->next = head->next;
-		head->prev = (*heada)->prev;
-		(*heada)->prev->next = head;
-		(*heada)->prev = head;
-		head->next = (*heada);
-		(*heada) = head;
+		*headb = node->next;
+		(*headb)->prev = node->prev;
+		node->prev->next = *headb;
 	}
 }
 
-int	ft_puhh_aaaaaa(t_list **heada, t_list **headb)
+static void	add_to_a(t_stack **heada, t_stack *node)
 {
-	t_list	*head;
-
-	head = *headb;
-	if (*heada == NULL && (*headb)->next == (*headb)->prev && (*headb)->next)
+	if (!*heada)
 	{
-		*heada = head;
-		(*headb) = (*headb)->next;
-		(*headb)->next = NULL;
-		(*headb)->prev = NULL;
-		head->next = NULL;
-		head->prev = NULL;
+		*heada = node;
+		node->next = node;
+		node->prev = node;
 	}
-	else if (*heada && (*heada)->next == NULL
-		&& (*headb)->next == (*headb)->prev && (*headb)->next)
+	else
 	{
-		(*heada)->next = head;
-		(*heada)->prev = head;
-		(*headb) = (*headb)->next;
-		(*headb)->next = NULL;
-		(*headb)->prev = NULL;
-		head->next = (*heada);
-		head->prev = (*heada);
-		(*heada) = head;
+		node->next = *heada;
+		node->prev = (*heada)->prev;
+		(*heada)->prev->next = node;
+		(*heada)->prev = node;
+		*heada = node;
 	}
-	return (1);
 }
 
-int	ft_push_aaaa(t_list **heada, t_list **headb)
+int	ft_push_ax(t_stack **heada, t_stack **headb)
 {
-	t_list	*head;
+	t_stack	*node;
 
-	head = *headb;
-	if (*heada == NULL && (*headb)->next == NULL)
-	{
-		(*heada) = head;
-		(*heada)->next = NULL;
-		(*heada)->prev = NULL;
-		(*headb) = NULL;
-	}
-	else if (*heada && (*heada)->next == NULL && (*headb)->next == NULL)
-	{
-		(*heada)->next = head;
-		(*heada)->prev = head;
-		(*headb) = NULL;
-		(head)->next = (*heada);
-		(head)->prev = (*heada);
-		(*heada) = head;
-	}
-	else if (ft_puhh_aaaaaa(heada, headb))
-		return (1);
-	return (1);
-}
-
-void	ft_push_aaa(t_list **heada, t_list **headb, t_list *head)
-{
-	if (*heada == NULL && (*headb)->next != (*headb)->prev)
-	{
-		(*heada) = head;
-		(*headb) = head->next;
-		(*headb)->prev = head->prev;
-		head->prev->next = head->next;
-		(*heada)->next = NULL;
-		(*heada)->prev = NULL;
-	}
-	else if (*heada && (*heada)->next == NULL
-		&& (*headb)->next != (*headb)->prev)
-	{
-		(*heada)->next = head;
-		(*heada)->prev = head;
-		(*headb)->prev->next = head->next;
-		(*headb)->next->prev = head->prev;
-		(*headb) = head->next;
-		(head)->next = (*heada);
-		(head)->prev = (*heada);
-		(*heada) = head;
-	}
-	else if (ft_push_aaaa(heada, headb))
-		return ;
-}
-
-int	ft_push_ax(t_list **heada, t_list **headb)
-{
-	t_list	*head;
-
-	head = *headb;
-	if (heada && *heada && headb && (*heada)->prev
-		&& *headb && (((*headb)->next == (*headb)->prev)))
-	{
-		if (((*headb)->next == (*headb)->prev) && (*headb)->next != NULL)
-		{
-			(*headb) = (*headb)->next;
-			(*headb)->next = NULL;
-			(*headb)->prev = NULL;
-			head->prev = (*heada)->prev;
-			(*heada)->prev->next = head;
-			(*heada)->prev = head;
-			head->next = (*heada);
-			(*heada) = head;
-		}
-		else if (((*headb)->next == (*headb)->prev) && (*headb)->next == NULL)
-			ft_push_aa(heada, headb);
-	}
-	else if ((*heada == NULL || (*heada)->next == NULL) && headb && *headb)
-		ft_push_aaa(heada, headb, *headb);
-	else if ((*heada != NULL && (*heada)->next != NULL))
-		ft_push_aa(heada, headb);
+	if (!heada || !headb || !*headb)
+		return (0);
+	node = *headb;
+	remove_from_b(headb, node);
+	add_to_a(heada, node);
 	return (1);
 }

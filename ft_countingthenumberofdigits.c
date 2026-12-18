@@ -118,7 +118,7 @@ int	ft_okko(int *j, int *g)
 	return (1);
 }
 
-int	ft_check(char **av, int **j, int *l, t_listx **opj)
+int	ft_check(char **av, int **j, int *l, t_arg_info **opj)
 {
 	int	d;
 	int	g;

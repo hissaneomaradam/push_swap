@@ -6,21 +6,21 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:09:26 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/02 16:30:07 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:07:33 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	reverse_rotate_a_and_b(t_list **heada, t_list **headb, t_rsra *rasa)
+int	reverse_rotate_a_and_b(t_stack **heada, t_stack **headb, t_rsra *rsra)
 {
-	if (heada && *heada && (*heada)->prev && rasa
+	if (heada && *heada && (*heada)->prev && rsra
 		&& headb && *headb && (*headb)->prev)
 	{
 		(*heada) = (*heada)->prev;
 		(*headb) = (*headb)->prev;
 		ft_printf(1, "rrr\n");
-		(rasa)->rrr += 1;
+		(rsra)->rrr += 1;
 		return (1);
 	}
 	else
@@ -82,9 +82,9 @@ int	ft_chekine(char **av)
 	return (0);
 }
 
-int	ft_rankii(t_list *heada, t_listx **ops)
+int	ft_rankii(t_stack *heada, t_arg_info **ops)
 {
-	t_list	*fd;
+	t_stack	*fd;
 	int		i;
 	int		j;
 	int		s;

@@ -6,13 +6,13 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:12:00 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/02 12:07:57 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/09 10:58:02 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_rasr(t_rsra *ra)
+static int	ft_rasr(t_rsra *ra)
 {
 	(ra)->sa = 0;
 	(ra)->sb = 0;
@@ -28,42 +28,40 @@ int	ft_rasr(t_rsra *ra)
 	return (1);
 }
 
-int	ft_choose(t_listx **ops, t_list **l, t_list **time, t_rsra *rsra)
+static int	ft_choose(t_arg_info **ops, t_stack **l, t_rsra *rsra)
 {
-	(void)time;
 	if ((*ops)->selector != NULL)
 	{
-//		if (ft_strcmp((*ops)->selector, "--simple"))
-//			ft_simple(l, time, rsra);
-//		if (ft_strcmp((*ops)->selector, "--medium"))
-//			ft_medium(l, time, rsra);
+		if (ft_strcmp((*ops)->selector, "--simple"))
+			ft_simple(l, rsra);
+		if (ft_strcmp((*ops)->selector, "--medium"))
+			ft_medium(l, rsra);
 		if (ft_strcmp((*ops)->selector, "--complex"))
 			ft_complex(l, rsra, ops);
 		if (ft_strcmp((*ops)->selector, "--adaptive"))
-			ft_adaptive(ops, l, time, rsra);
+			ft_adaptive(ops, l, rsra);
 	}
 	else
-		ft_adaptive(ops, l, time, rsra);
-	if ((*ops)->g == 1)
+		ft_adaptive(ops, l, rsra);
+	if ((*ops)->bench == 1)
 		ft_bench(ops, rsra);
 	return (1);
 }
 
 int	main(int ac, char **av)
 {
-	t_listx	*ops;
-	t_list	*l;
-	t_list	*time;
-	t_rsra	rsra;
+	t_arg_info	*ops;
+	t_stack		*l;
+	t_stack		*tail;
+	t_rsra		rsra;
 
-	if (ac < 2)
-		return (0);
-	ops = malloc(sizeof(t_listx) * 1);
+	(void)ac;
+	ops = malloc(sizeof(t_arg_info) * 1);
 	l = NULL;
-	time = NULL;
-	if (ft_stratx(++av, &ops, &l, &time) == 1 && ft_rasr(&rsra) == 1)
+	tail = NULL;
+	if (ft_stratx(++av, &ops, &l, &tail) == 1 && ft_rasr(&rsra) == 1)
 	{
-		ft_choose(&ops, &l, &time, &rsra);
+		ft_choose(&ops, &l, &rsra);
 	}
 	ft_free_free(&ops, &l, NULL);
 }
