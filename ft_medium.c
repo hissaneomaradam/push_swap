@@ -50,35 +50,38 @@ int	get_max_pos(t_stack *stack, int size)
 	return (-1);
 }
 
-static void	rotate_b_to_rank(t_stack **stack_b, int size, t_rsra *rsra)
+static void	rotate_b_to_rank(t_stack **stack_b, int rank, t_rsra *rsra)
 {
-	int		pos;
+	t_stack	*forward;
+	t_stack	*backward;
+	int		steps;
 
-	pos = get_max_pos(*stack_b, size);
-	if (pos == -1)
-		return ;
-	if (pos <= size / 2)
+	forward = *stack_b;
+	backward = *stack_b;
+	steps = 0;
+	while (forward->rank != rank && backward->rank != rank)
 	{
-		while (pos-- > 0)
-			rotate_b(stack_b, rsra);
+		forward = forward->next;
+		backward = backward->prev;
+		steps++;
 	}
-	else
+	while (steps-- > 0)
 	{
-		pos = size - pos;
-		while (pos-- > 0)
+		if (forward->rank == rank)
+			rotate_b(stack_b, rsra);
+		else
 			reverse_rotate_b(stack_b, rsra);
 	}
 }
 
-void	push_back_to_a(t_stack **stack_a, t_stack **stack_b, t_rsra *rsra)
+void	push_back_to_a(t_stack **stack_a, t_stack **stack_b,
+					t_rsra *rsra, int size)
 {
-	int	size;
-
-	while (*stack_b)
+	while (size > 0)
 	{
-		size = ft_stack_size(*stack_b);
-		rotate_b_to_rank(stack_b, size, rsra);
+		rotate_b_to_rank(stack_b, size - 1, rsra);
 		ft_push_a(stack_a, stack_b, rsra);
+		size--;
 	}
 }
 
@@ -90,6 +93,6 @@ int	ft_medium(t_stack **stack_a, t_rsra *rsra)
 	stack_b = NULL;
 	size = ft_stack_size(*stack_a);
 	push_chunks(stack_a, &stack_b, rsra, size);
-	push_back_to_a(stack_a, &stack_b, rsra);
+	push_back_to_a(stack_a, &stack_b, rsra, size);
 	return (0);
 }
