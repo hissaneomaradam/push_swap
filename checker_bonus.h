@@ -6,7 +6,7 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:25:53 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/08 12:27:19 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/19 10:31:24 by bbenmoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ typedef struct s_list
 }	t_list;
 
 size_t	ft_strlen(char *str);
-int		run_checker(t_list **test);
+int		run_checker(t_list **test, int i, char *l, t_list *stackb);
 int		ft_stratx(char **av, t_listx **ops, t_list **ii, t_list **timep);
 int		ft_strcmp(char *s1, char *s2);
 char	*newlinexx(char *str);

@@ -6,7 +6,7 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:17:17 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/18 18:50:19 by ohissane         ###   ########.fr       */
+/*   Updated: 2026/12/19 10:43:09 by bbenmoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,11 @@ int	is_valid_result(t_list **test, t_list **stackb)
 		return (0);
 }
 
-void	free_checker_data(t_list **ops, t_list **ii, char **l)
+void	free_checker_data(t_list **ops, t_list **ii, char **l, t_list *i)
 {
-	t_list	*i;
-
 	if (l != NULL && *l != NULL)
 		free (*l);
-	if ((*ii))
+	if ((*ops))
 	{
 		if ((*ops)->prev)
 			(*ops)->prev->next = NULL;
@@ -99,13 +97,8 @@ int	execute_instruction(t_list **test, t_list **stackb, char *a)
 		return (-1);
 }
 
-int	run_checker(t_list **test)
+int	run_checker(t_list **test, int i, char *l, t_list *stackb)
 {
-	t_list	*stackb;
-	char	*l;
-	int		i;
-
-	stackb = NULL;
 	while (1)
 	{
 		i = -1;
@@ -113,19 +106,21 @@ int	run_checker(t_list **test)
 		while (l && l[++i])
 		{
 			if (l[i] == '\n')
-				l[i] = '\0';
+			l[i] = '\0';
 		}
 		if (l == NULL)
 		{
-			free_checker_data(test, &stackb, &l);
-			return (is_valid_result(test, &stackb));
+			i = is_valid_result(test, &stackb);
+			free_checker_data(test, &stackb, &l, stackb);
+			return (i);
 		}
 		else
 		{
 			if (execute_instruction(test, &stackb, l) == -1)
 			{
-				free_checker_data(test, &stackb, &l);
-				return (0);
+				free_checker_data(test, &stackb, &l, stackb);
+				write(2,"Error\n",6);
+				exit(0);
 			}
 		}
 		free (l);

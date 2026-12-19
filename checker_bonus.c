@@ -6,7 +6,7 @@
 /*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 12:16:42 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/08 12:25:44 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/19 10:35:50 by bbenmoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,12 @@
 
 int	ft_choose(t_list **l)
 {
-	if (run_checker(l) == 1)
+	t_list	*stackb;
+	char	*ll;
+
+	stackb = NULL;
+	ll = NULL;
+	if (run_checker(l, -1, ll, stackb) == 1)
 	{
 		write(1, "OK", 2);
 		return (1);
