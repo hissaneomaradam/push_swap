@@ -71,27 +71,27 @@ void	free_checker_data(t_list **ops, t_list **ii, char **l, t_list *i)
 
 int	execute_instruction(t_list **test, t_list **stackb, char *a)
 {
-	if (ft_strcmp("sa", a) == 1)
+	if (ft_strcmp("sa\n", a) == 1)
 		return (ft_swap_a(test));
-	else if (ft_strcmp("sb", a) == 1)
+	else if (ft_strcmp("sb\n", a) == 1)
 		return (ft_swap_b(stackb));
-	else if (ft_strcmp("ss", a) == 1)
+	else if (ft_strcmp("ss\n", a) == 1)
 		return (ft_swap_a_and_swap_b(test, stackb));
-	else if (ft_strcmp("pa", a) == 1)
+	else if (ft_strcmp("pa\n", a) == 1)
 		return (ft_push_a(test, stackb));
-	else if (ft_strcmp("pb", a) == 1)
+	else if (ft_strcmp("pb\n", a) == 1)
 		return (ft_push_b(stackb, test));
-	else if (ft_strcmp("ra", a) == 1)
+	else if (ft_strcmp("ra\n", a) == 1)
 		return (rotate_a(test));
-	else if (ft_strcmp("rb", a) == 1)
+	else if (ft_strcmp("rb\n", a) == 1)
 		return (rotate_b(stackb));
-	else if (ft_strcmp("rr", a) == 1)
+	else if (ft_strcmp("rr\n", a) == 1)
 		return (rotate_a_and_b(test, stackb));
-	else if (ft_strcmp("rra", a) == 1)
+	else if (ft_strcmp("rra\n", a) == 1)
 		return (reverse_rotate_a(test));
-	else if (ft_strcmp("rrb", a) == 1)
+	else if (ft_strcmp("rrb\n", a) == 1)
 		return (reverse_rotate_b(stackb));
-	else if (ft_strcmp("rrr", a) == 1)
+	else if (ft_strcmp("rrr\n", a) == 1)
 		return (reverse_rotate_a_and_b(test, stackb));
 	else
 		return (-1);
@@ -103,11 +103,11 @@ int	run_checker(t_list **test, int i, char *l, t_list *stackb)
 	{
 		i = -1;
 		l = get_next_line(0);
-		while (l && l[++i])
-		{
-			if (l[i] == '\n')
-			l[i] = '\0';
-		}
+		// while (l && l[++i])
+		// {
+		// 	if (l[i] == '\n')
+		// 	l[i] = '\0';
+		// }
 		if (l == NULL)
 		{
 			i = is_valid_result(test, &stackb);
