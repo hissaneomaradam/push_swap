@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   ft_countingthenumberofdigits.c                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 12:06:36 by bbenmoui          #+#    #+#             */
 /*   Updated: 2026/11/27 12:50:24 by bbenmoui         ###   ########.fr       */

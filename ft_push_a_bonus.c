@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   ft_push_a_or_b.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 10:28:29 by bbenmoui          #+#    #+#             */
 /*   Updated: 2026/12/02 10:28:32 by bbenmoui         ###   ########.fr       */

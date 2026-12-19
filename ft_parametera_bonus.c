@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   ft_parametera.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:09:14 by bbenmoui          #+#    #+#             */
 /*   Updated: 2026/12/02 10:29:05 by bbenmoui         ###   ########.fr       */

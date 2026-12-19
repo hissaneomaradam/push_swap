@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   ft_parameterb.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:09:37 by bbenmoui          #+#    #+#             */
 /*   Updated: 2026/12/09 09:54:18 by ohissane         ###   ########.fr       */

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_tset_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:17:17 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/19 10:43:09 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/19 12:47:42 by bbenmoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,11 +103,6 @@ int	run_checker(t_list **test, int i, char *l, t_list *stackb)
 	{
 		i = -1;
 		l = get_next_line(0);
-		// while (l && l[++i])
-		// {
-		// 	if (l[i] == '\n')
-		// 	l[i] = '\0';
-		// }
 		if (l == NULL)
 		{
 			i = is_valid_result(test, &stackb);
@@ -119,7 +114,7 @@ int	run_checker(t_list **test, int i, char *l, t_list *stackb)
 			if (execute_instruction(test, &stackb, l) == -1)
 			{
 				free_checker_data(test, &stackb, &l, stackb);
-				write(2,"Error\n",6);
+				write (2, "Error\n", 6);
 				exit(0);
 			}
 		}

@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   ft_stratx.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 10:09:08 by bbenmoui          #+#    #+#             */
 /*   Updated: 2026/11/28 10:32:41 by bbenmoui         ###   ########.fr       */

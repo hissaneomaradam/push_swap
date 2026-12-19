@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   ft_ranklist.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbenmoui <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 12:10:07 by bbenmoui          #+#    #+#             */
 /*   Updated: 2026/11/28 12:10:10 by bbenmoui         ###   ########.fr       */
