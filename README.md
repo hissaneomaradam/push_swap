@@ -264,7 +264,7 @@ All eight sequences returned `OK` from the included checker.
 | Size | Minimum | Good | Excellent | Simple | Medium | Complex | Adaptive |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 100 | < 2,000 | < 1,500 | < 700 | 1,693 | 795 | 1,084 | 1,084 |
-| 500 | < 12,000 | < 8,000 | < 5,500 | 31,679 | 7,416 | 6,784 | 6,784 |
+| 500 | < 12,000 | < 8,000 | < 5,500 | 10,725 | 7,416 | 6,784 | 6,784 |
 
 The forced Simple run exceeded the 500-value minimum limit. These
 measurements describe only those inputs. To regenerate them with the

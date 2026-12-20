@@ -19,7 +19,7 @@ static int	rotate_to_insert(t_stack **stack_b, int rank, t_rsra *rsra)
 
 	size = ft_stack_size(*stack_b);
 	i = 0;
-	while (i < size && in_pos(*stack_b, rank))
+	while (i < size && !in_pos(*stack_b, rank))
 	{
 		rotate_b(stack_b, rsra);
 		i++;
