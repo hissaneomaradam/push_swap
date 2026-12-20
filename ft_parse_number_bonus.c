@@ -21,9 +21,32 @@ static int	ft_check_int_limit(long d, int sign, char **str)
 	return (1);
 }
 
-int	ft_atoi_empty(int state[])
+int	ft_atoi_empty(int *state, char **x, int i)
 {
-	state[2] = -1;
+	if (i == 1)
+		state[2] = -1;
+	else
+	{
+		if (**x == '-')
+		{
+			(*x)++;
+			if (!(**x >= '0' && **x <= '9'))
+			{
+				(*x)--;
+				return (0);
+			}
+		}
+		if (**x == '+')
+		{
+			(*x)++;
+			if (!(**x >= '0' && **x <= '9'))
+			{
+				(*x)--;
+				return (0);
+			}
+		}
+		return (1);
+	}
 	return (0);
 }
 
@@ -35,8 +58,8 @@ int	ft_atoi(char **str, int *a, long d, int state[])
 	while (**str == ' ' || (**str >= 9 && **str <= 13))
 		(*str)++;
 	if (**str == '\0')
-		return (ft_atoi_empty(state));
-	if (**str == '+' || **str == '-')
+		return (ft_atoi_empty(state, NULL, 1));
+	if (ft_atoi_empty(NULL, str, 0) && (**str == '+' || **str == '-'))
 	{
 		if (**str == '-')
 			sign = sign * -1;

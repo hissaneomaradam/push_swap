@@ -33,7 +33,7 @@ bonus: $(NAME_bonus)
 $(NAME_bonus) : $(OBJS_bonus)
 	$(CC) $(FLAGS) $(OBJS_bonus) -o $(NAME_bonus)
 	
-%.o: %.c checker_bonus.h
+$(OBJS_bonus): %.o: %.c checker_bonus.h
 	$(CC) $(FLAGS) -c $< -o $@
 
 clean:
