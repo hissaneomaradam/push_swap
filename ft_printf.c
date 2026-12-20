@@ -21,9 +21,9 @@ int	ft_handle_specifier(int i, const char *str, va_list agrs, int fd)
 	else if (str[i] == '%' && str[i + 1] == 'f')
 		return (ft_putnbrf_fd(va_arg(agrs, double), fd));
 	else if (str[i] == '%' && str[i + 1] == 'p')
-		return (ft_putpon_fd('x', va_arg(agrs, void *), fd));
+		return (ft_putptr_fd('x', va_arg(agrs, void *), fd));
 	else if (str[i] == '%' && str[i + 1] == 'd')
-		return (ft_putpon_ftdd(va_arg(agrs, int), fd, "0123456789"));
+		return (ft_putnbr_base(va_arg(agrs, int), fd, "0123456789"));
 	else if (str[i] == '%' && str[i + 1] == 'i')
 		return (ft_putnbr_fd(va_arg(agrs, int), fd));
 	else if (str[i] == '%' && str[i + 1] == 'u')

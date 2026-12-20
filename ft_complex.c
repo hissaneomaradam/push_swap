@@ -31,7 +31,8 @@ static void	radix_pass(t_stack **stack_a, t_stack **stack_b,
 		ft_push_a(stack_a, stack_b, rsra);
 }
 
-static int	ft_complex_n(t_stack **stack_a, t_rsra *rsra, t_arg_info **ops)
+static int	ft_complex_n(t_stack **stack_a,
+		t_rsra *rsra, t_arg_info **ops)
 {
 	if ((*ops)->size == 2)
 	{
@@ -53,8 +54,8 @@ int	ft_complex(t_stack **stack_a, t_rsra *rsra, t_arg_info **ops)
 	stack_b = NULL;
 	if ((*ops)->size <= 3)
 		return (ft_complex_n(stack_a, rsra, ops));
-	ft_rankii(*stack_a, ops);
-	bits = ft_getbit((*ops)->size);
+	ft_assign_ranks(*stack_a, ops);
+	bits = ft_count_bits((*ops)->size);
 	bit = 0;
 	while (bit < bits)
 	{

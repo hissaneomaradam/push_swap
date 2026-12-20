@@ -12,7 +12,8 @@
 
 #include "push_swap.h"
 
-static int	ft_puy(unsigned int nb, unsigned int x, unsigned int y, int fd)
+static int	ft_puy(unsigned int nb, unsigned int x,
+		unsigned int y, int fd)
 {
 	char	v[250];
 

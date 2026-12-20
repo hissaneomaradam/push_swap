@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_ppppp.c                                         :+:      :+:    :+:   */
+/*   ft_number_validation.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	ft_atoicheck(long d, int sign, char **str)
+static int	ft_check_int_limit(long d, int sign, char **str)
 {
 	if (sign != -1 && (d > (2147483647 - (**str - '0')) / 10))
 		return (0);
@@ -21,14 +21,15 @@ static int	ft_atoicheck(long d, int sign, char **str)
 	return (1);
 }
 
-int	ft_atoiaaaxa(char **str, long d)
+int	ft_is_valid_number(char **str, long d)
 {
 	int	sign;
 	int	i;
 
 	sign = 1;
 	i = 0;
-	while (str[0][i] == ' ' || (str[0][i] >= 9 && str[0][i] <= 13))
+	while (str[0][i] == ' ' || (str[0][i] >= 9
+		&& str[0][i] <= 13))
 		i++;
 	if (str[0][i] == '+' || str[0][i] == '-')
 	{
@@ -38,13 +39,13 @@ int	ft_atoiaaaxa(char **str, long d)
 	}
 	while (str[0][i] >= '0' && str[0][i] <= '9')
 	{
-		if (ft_atoicheck(d, sign, str) == 0)
+		if (ft_check_int_limit(d, sign, str) == 0)
 			return (0);
 		d = d * 10 + (str[0][i] - '0');
 		i++;
 	}
 	if (str[0][i] != '\0' && str[0][i] != ' '
-		&& ft_isalpha(str[0][i]))
+		&& ft_is_invalid_char(str[0][i]))
 		return (0);
 	return (1);
 }

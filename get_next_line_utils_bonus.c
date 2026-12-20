@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*   get_next_line_utils_bonus.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -56,7 +56,7 @@ void	*ft_free_chunks(t_chunk **head, char *v)
 	return (NULL);
 }
 
-static char	*ft_lstadd_back(t_chunk **lst, t_chunk *new, t_chunk **tail)
+static char	*ft_add_stack_back(t_chunk **lst, t_chunk *new, t_chunk **tail)
 {
 	if (!*lst)
 		*lst = new;
@@ -66,11 +66,12 @@ static char	*ft_lstadd_back(t_chunk **lst, t_chunk *new, t_chunk **tail)
 	return (new->data);
 }
 
-char	*ft_strjoin(t_chunk **re, t_chunk **tail, char *s2, ssize_t rd)
+char	*ft_strjoin(t_chunk **re, t_chunk **tail,
+		char *s2, ssize_t rd)
 {
-	char		*res;
-	ssize_t		j;
-	t_chunk		*l;
+	char	*res;
+	ssize_t	j;
+	t_chunk	*l;
 
 	if (!re || !s2 || rd < 0 || !tail)
 		return (NULL);
@@ -90,7 +91,7 @@ char	*ft_strjoin(t_chunk **re, t_chunk **tail, char *s2, ssize_t rd)
 	l->data[j] = '\0';
 	l->next = NULL;
 	res = l->data;
-	ft_lstadd_back(re, l, tail);
+	ft_add_stack_back(re, l, tail);
 	free(s2);
 	return (res);
 }

@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_stratx.c                                        :+:      :+:    :+:   */
+/*   ft_input.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -23,7 +23,7 @@ static void	exit_succ(void)
 	exit(0);
 }
 
-double	ft_disorder_ratio(t_arg_info **ops)
+double	ft_calculate_disorder(t_arg_info **ops)
 {
 	int	i;
 	int	j;
@@ -50,7 +50,8 @@ double	ft_disorder_ratio(t_arg_info **ops)
 	return (((double)mistakes) / ((double)total_pairs));
 }
 
-int	ft_stratx(char **av, t_arg_info **ops, t_stack **ii, t_stack **tailp)
+int	ft_parse_input(char **av, t_arg_info **ops,
+		t_stack **stack_head, t_stack **stack_tail)
 {
 	int	*j;
 	int	l;
@@ -59,22 +60,22 @@ int	ft_stratx(char **av, t_arg_info **ops, t_stack **ii, t_stack **tailp)
 	(*ops)->selector = NULL;
 	(*ops)->arg_arr = NULL;
 	j = NULL;
-	if (ft_check(av, &j, &l, ops) == 0)
+	if (ft_validate_input(av, &j, &l, ops) == 0)
 	{
-		ft_free_free(ops, ii, &j);
+		ft_free_free(ops, stack_head, &j);
 		exit_err();
 	}
 	else
 	{
 		(*ops)->arg_arr = j;
 		(*ops)->size = l;
-		(*ops)->disorder_ratio = ft_disorder_ratio(ops);
+		(*ops)->disorder_ratio = ft_calculate_disorder(ops);
 		if ((*ops)->disorder_ratio == 0 && (*ops)->bench == 1)
-			ft_bencha(ops);
+			ft_print_empty_bench(ops);
 		if ((*ops)->disorder_ratio == 0)
 			exit_succ();
 	}
-	if (ft_ranklist(ops, ii, tailp) == 0)
+	if (ft_ranklist(ops, stack_head, stack_tail) == 0)
 		exit_succ();
 	return (1);
 }

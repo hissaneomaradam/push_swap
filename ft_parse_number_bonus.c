@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_atoi.c                                          :+:      :+:    :+:   */
+/*   ft_parse_number_bonus.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,17 +12,7 @@
 
 #include "checker_bonus.h"
 
-int	ft_atoiff(char **ss)
-{
-	if ((*ss)[0] == '-' || (*ss)[0] == '+')
-		if ((*ss)[1] >= '0' && (*ss)[1] <= '9')
-			return (1);
-	if ((*ss)[0] >= '0' && (*ss)[0] <= '9')
-		return (1);
-	return (0);
-}
-
-static int	ft_atoicheck(long d, int sign, char **str)
+static int	ft_check_int_limit(long d, int sign, char **str)
 {
 	if (sign != -1 && (d > (2147483647 - (**str - '0')) / 10))
 		return (0);
@@ -31,15 +21,21 @@ static int	ft_atoicheck(long d, int sign, char **str)
 	return (1);
 }
 
-int	ft_atoi(char **str, int *a, long d)
+int	ft_atoi_empty(int state[])
 {
-	int		sign;
+	state[2] = -1;
+	return (0);
+}
+
+int	ft_atoi(char **str, int *a, long d, int state[])
+{
+	int	sign;
 
 	sign = 1;
 	while (**str == ' ' || (**str >= 9 && **str <= 13))
 		(*str)++;
-	if (ft_atoiff(str) == 0)
-		return (0);
+	if (**str == '\0')
+		return (ft_atoi_empty(state));
 	if (**str == '+' || **str == '-')
 	{
 		if (**str == '-')
@@ -48,21 +44,22 @@ int	ft_atoi(char **str, int *a, long d)
 	}
 	while (**str >= '0' && **str <= '9')
 	{
-		if (ft_atoicheck(d, sign, str) == 0)
+		if (ft_check_int_limit(d, sign, str) == 0)
 			return (0);
 		d = d * 10 + (**str - '0');
 		(*str)++;
 	}
-	if (**str != '\0' && **str != ' ' && ft_isalpha(**str))
+	if (**str != '\0' && **str != ' ' && ft_is_invalid_char(**str))
 		return (0);
 	*a = (int)(d * sign);
 	return (1);
 }
 
-int	ft_atoix(char **str, int *a)
+int	ft_parse_number(char **str, int *a, int state[])
 {
 	if (*str == NULL)
 		return (0);
-	return (ft_atoi(str, a, 0));
+	state[2] = 0;
+	return (ft_atoi(str, a, 0, state));
 	return (0);
 }

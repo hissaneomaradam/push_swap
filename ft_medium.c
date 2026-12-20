@@ -30,26 +30,6 @@ int	get_max_rank(t_stack *stack, int size)
 	return (max);
 }
 
-int	get_max_pos(t_stack *stack, int size)
-{
-	int	max;
-	int	pos;
-	int	i;
-
-	max = get_max_rank(stack, size);
-	pos = 0;
-	i = 0;
-	while (i < size)
-	{
-		if (stack->rank == max)
-			return (pos);
-		stack = stack->next;
-		pos++;
-		i++;
-	}
-	return (-1);
-}
-
 static void	rotate_b_to_rank(t_stack **stack_b, int rank, t_rsra *rsra)
 {
 	t_stack	*forward;

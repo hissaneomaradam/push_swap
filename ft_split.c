@@ -30,7 +30,8 @@ static int	count_words(char const *s, char c)
 	count = 0;
 	while (s[i])
 	{
-		if (!is_sep(s[i], c) && is_sep(s[i + 1], c))
+		if (!is_sep(s[i], c)
+			&& is_sep(s[i + 1], c))
 			count++;
 		i++;
 	}

@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -37,7 +37,7 @@ char	*ft_get_li(char *buffer)
 	return (il);
 }
 
-char	*ft_str(t_chunk **re, t_chunk	*ry)
+char	*ft_str(t_chunk **re, t_chunk *ry)
 {
 	char	*rest;
 	int		i;
@@ -66,7 +66,8 @@ char	*ft_str(t_chunk **re, t_chunk	*ry)
 	return (rest);
 }
 
-char	*read_file(int fd, char *buffer, t_chunk **tile, ssize_t rd)
+char	*read_file(int fd, char *buffer,
+		t_chunk **tile, ssize_t rd)
 {
 	char	*buf;
 	t_chunk	*fi;

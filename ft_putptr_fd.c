@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putpon_fd.c                                     :+:      :+:    :+:   */
+/*   ft_putptr_fd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	ft_putpon_fdd(unsigned long l, int fd, char *base)
+static int	ft_puthex_recursive(unsigned long l, int fd, char *base)
 {
 	int	f;
 	int	d;
@@ -20,7 +20,7 @@ static int	ft_putpon_fdd(unsigned long l, int fd, char *base)
 	d = 0;
 	if (l > 15)
 	{
-		d = d + ft_putpon_fdd(l / 16, fd, base);
+		d = d + ft_puthex_recursive(l / 16, fd, base);
 	}
 	f = l % 16;
 	if (ft_putchar_fd(base[f], fd) == -1)
@@ -36,17 +36,17 @@ int	ft_puthex_fd(char a, unsigned long l, int fd)
 	x = 0;
 	if (a == 'X')
 	{
-		x = ft_putpon_fdd(l, fd, "0123456789ABCDEF");
+		x = ft_puthex_recursive(l, fd, "0123456789ABCDEF");
 		return (x);
 	}
 	else
 	{
-		x = ft_putpon_fdd(l, fd, "0123456789abcdef");
+		x = ft_puthex_recursive(l, fd, "0123456789abcdef");
 		return (x);
 	}
 }
 
-int	ft_putpon_fd(char a, void *p, int fd)
+int	ft_putptr_fd(char a, void *p, int fd)
 {
 	unsigned long	l;
 	unsigned long	x;
@@ -60,12 +60,12 @@ int	ft_putpon_fd(char a, void *p, int fd)
 		return (-1);
 	if (a == 'X')
 	{
-		x = ft_putpon_fdd(l, 1, "0123456789ABCDEF");
+		x = ft_puthex_recursive(l, 1, "0123456789ABCDEF");
 		return (x + 2);
 	}
 	else
 	{
-		x = ft_putpon_fdd(l, 1, "0123456789abcdef");
+		x = ft_puthex_recursive(l, 1, "0123456789abcdef");
 		return (x + 2);
 	}
 }

@@ -19,7 +19,7 @@ static int	rotate_to_insert(t_stack **stack_b, int rank, t_rsra *rsra)
 
 	size = ft_stack_size(*stack_b);
 	i = 0;
-	while (i < size && !in_pos(*stack_b, rank))
+	while (i < size && in_pos(*stack_b, rank))
 	{
 		rotate_b(stack_b, rsra);
 		i++;
@@ -27,7 +27,8 @@ static int	rotate_to_insert(t_stack **stack_b, int rank, t_rsra *rsra)
 	return (i < size);
 }
 
-static int	insert_b(t_stack **stack_a, t_stack **stack_b, t_rsra *rsra)
+static int	insert_b(t_stack **stack_a,
+		t_stack **stack_b, t_rsra *rsra)
 {
 	int	rank;
 	int	min;
@@ -94,7 +95,7 @@ static int	simple_sort(t_stack **stack_a, t_rsra *rsra)
 
 int	ft_simple(t_stack **stack_a, t_rsra *rsra)
 {
-	int		size;
+	int	size;
 
 	if (!stack_a || !*stack_a || !rsra)
 		return (0);

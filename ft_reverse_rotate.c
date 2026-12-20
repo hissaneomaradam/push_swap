@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_parameterc.c                                    :+:      :+:    :+:   */
+/*   ft_reverse_rotate.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,7 +12,8 @@
 
 #include "push_swap.h"
 
-int	reverse_rotate_a_and_b(t_stack **heada, t_stack **headb, t_rsra *rsra)
+int	reverse_rotate_a_and_b(t_stack **heada,
+		t_stack **headb, t_rsra *rsra)
 {
 	if (heada && *heada && (*heada)->prev && rsra
 		&& headb && *headb && (*headb)->prev)
@@ -29,13 +30,13 @@ int	reverse_rotate_a_and_b(t_stack **heada, t_stack **headb, t_rsra *rsra)
 	}
 }
 
-int	ft_chekinea(char **av)
+int	ft_check_combined_flags(char **av)
 {
 	if (*av == NULL)
 		return (1);
 	else if (!(*av)[0])
 		return (1);
-	else if (ft_atoiaaaxa(av, 0) == 1)
+	else if (ft_is_valid_number(av, 0) == 1)
 		return (0);
 	if (ft_strcmp(av[0], "--simple --bench")
 		|| ft_strcmp(av[0], "--medium --bench")
@@ -54,13 +55,13 @@ int	ft_chekinea(char **av)
 	return (0);
 }
 
-int	ft_chekine(char **av)
+int	ft_check_arguments(char **av)
 {
 	if (*av == NULL)
 		return (1);
 	else if (!(*av)[0])
 		return (1);
-	else if (ft_atoiaaaxa(av, 0) == 1)
+	else if (ft_is_valid_number(av, 0) == 1)
 		return (0);
 	if (ft_strcmp(av[0], "--simple") || ft_strcmp(av[0], "--medium")
 		|| ft_strcmp(av[0], "--bench")
@@ -77,12 +78,12 @@ int	ft_chekine(char **av)
 		if (av[2] == NULL)
 			return (1);
 	}
-	else if (ft_chekinea(av))
+	else if (ft_check_combined_flags(av))
 		return (1);
 	return (0);
 }
 
-int	ft_rankii(t_stack *heada, t_arg_info **ops)
+int	ft_assign_ranks(t_stack *heada, t_arg_info **ops)
 {
 	t_stack	*fd;
 	int		i;
@@ -111,7 +112,7 @@ int	ft_rankii(t_stack *heada, t_arg_info **ops)
 	return (1);
 }
 
-int	ft_getbit(int size)
+int	ft_count_bits(int size)
 {
 	int	bit;
 

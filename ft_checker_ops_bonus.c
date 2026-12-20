@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_tset_bonus.c                                    :+:      :+:    :+:   */
+/*   ft_checker_ops_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -41,7 +41,8 @@ int	is_valid_result(t_list **test, t_list **stackb)
 		return (0);
 }
 
-void	free_checker_data(t_list **ops, t_list **ii, char **l, t_list *i)
+void	free_checker_data(t_list **ops, t_list **ii,
+		char **l, t_list *i)
 {
 	if (l != NULL && *l != NULL)
 		free (*l);

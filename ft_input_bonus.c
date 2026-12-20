@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_stratx.c                                        :+:      :+:    :+:   */
+/*   ft_input_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,18 +12,18 @@
 
 #include "checker_bonus.h"
 
-void	exitia(void)
+void	ft_exit_error(void)
 {
 	write(2, "Error\n", 6);
 	exit(1);
 }
 
-void	exita(void)
+void	ft_exit_success(void)
 {
 	exit(0);
 }
 
-float	is_stack_sortedk(t_listx **ops)
+float	ft_calculate_disorder(t_listx **ops)
 {
 	int	i;
 	int	j;
@@ -50,7 +50,7 @@ float	is_stack_sortedk(t_listx **ops)
 	return (((float)m) / ((float)t));
 }
 
-void	ft_free_free(t_listx **ops, t_list **ii, int **l)
+void	ft_free_free(t_listx **ops, t_list **stack_head, int **l)
 {
 	t_list	*i;
 
@@ -64,20 +64,21 @@ void	ft_free_free(t_listx **ops, t_list **ii, int **l)
 			free((*ops)->selector);
 		free(*ops);
 	}
-	if ((*ii))
+	if ((*stack_head))
 	{
-		if ((*ii)->prev)
-			(*ii)->prev->next = NULL;
-		while (*ii != NULL)
+		if ((*stack_head)->prev)
+			(*stack_head)->prev->next = NULL;
+		while (*stack_head != NULL)
 		{
-			i = (*ii)->next;
-			free(*ii);
-			*ii = i;
+			i = (*stack_head)->next;
+			free(*stack_head);
+			*stack_head = i;
 		}
 	}
 }
 
-int	ft_stratx(char **av, t_listx **ops, t_list **ii, t_list **timep)
+int	ft_parse_input(char **av,
+		t_listx **ops, t_list **stack_head, t_list **stack_tail)
 {
 	int	*j;
 	int	l;
@@ -88,16 +89,16 @@ int	ft_stratx(char **av, t_listx **ops, t_list **ii, t_list **timep)
 	j = NULL;
 	if (ft_check(av, &j, &l) == 0)
 	{
-		ft_free_free(ops, ii, &j);
-		exitia();
+		ft_free_free(ops, stack_head, &j);
+		ft_exit_error();
 	}
 	else
 	{
 		(*ops)->i = j;
 		(*ops)->size = l;
-		(*ops)->f = is_stack_sortedk(ops);
+		(*ops)->f = ft_calculate_disorder(ops);
 	}
-	if (ft_ranklist(ops, ii, timep) == 0)
-		exita();
+	if (ft_ranklist(ops, stack_head, stack_tail) == 0)
+		ft_exit_success();
 	return (1);
 }

@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_parametera.c                                    :+:      :+:    :+:   */
+/*   ft_swap_push.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -58,7 +58,8 @@ int	ft_swap_b(t_stack **head, t_rsra *rsra)
 	return (0);
 }
 
-int	ft_swap_a_and_swap_b(t_stack **heada, t_stack **headb, t_rsra *rsra)
+int	ft_swap_a_and_swap_b(t_stack **heada,
+		t_stack **headb, t_rsra *rsra)
 {
 	int	j;
 	int	h;

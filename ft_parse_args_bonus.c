@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_countingthenumberofdigits.c                     :+:      :+:    :+:   */
+/*   ft_parse_args_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -10,9 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "checker_bonus.h"
 
-int	ft_checkcountmalloc(int **j, int *a, int g, int i)
+int	ft_resize_number_array(int **j, int *a, int g, int i)
 {
 	int	d;
 	int	*l;
@@ -40,36 +40,7 @@ int	ft_checkcountmalloc(int **j, int *a, int g, int i)
 	return (1);
 }
 
-int	is_stack_sortedckck(int p[], char ***av)
-{
-	if (**av == NULL)
-		return (1);
-	if (p[0] != -1 && p[1] != -1 && p[4] == 0)
-	{
-		if ((p[0] == 0 && p[1] == 1) || (p[0] == 1 && p[1] == 0)
-			|| ((p[0] + 1) == p[1] || (p[1] + 1) == p[0]))
-			(*av)++;
-		(*av)++;
-		p[4] = 1;
-	}
-	else if ((p[0] != -1 || p[1] != -1) && p[4] == 0)
-	{
-		(*av)++;
-		p[4] = 1;
-	}
-	if (p[0] == 0 || p[1] == 0)
-		p[5] = 1;
-	if ((p[0] == 0 && p[1] == 1) || (p[0] == 1 && p[1] == 0))
-		p[0] = -1;
-	if ((p[1] == 0 && p[0] == -1) || (p[0] == -1 && p[1] == 1))
-		p[1] = -1;
-	if (p[2] == -1)
-		return (-1);
-	else
-		return (0);
-}
-
-int	ft_countingthenumberofdigits(char **av, int *l, int **j, int p[])
+int	ft_parse_numbers(char **av, int *l, int **j, int p[])
 {
 	int	i;
 	int	g;
@@ -82,23 +53,22 @@ int	ft_countingthenumberofdigits(char **av, int *l, int **j, int p[])
 	a = 1;
 	while (1)
 	{
-		if (*av == NULL || ((ft_strcmp(*av, "--bench"))
-				&& p[1] != 0) || ft_tfgf(&av, p))
+		if (*av == NULL)
 			return (1);
 		if (**av == '\0')
 			av++;
-		if (ft_atoix(av, &i, p) == 1)
+		if (ft_parse_number(av, &i, p) == 1)
 		{
 			*l += 1;
 			(*j)[g++] = i;
-			p[3] = ft_checkcountmalloc(j, &a, g, 0);
+			p[3] = ft_resize_number_array(j, &a, g, 0);
 		}
-		else if (is_stack_sortedckck(p, &av) == 0 || p[3] == 0)
+		else if ((*av != NULL && p[2] != -1) || p[3] == 0)
 			return (0);
 	}
 }
 
-int	ft_okko(int *j, int *g)
+int	ft_check_duplicates(int *j, int *g)
 {
 	int	i;
 	int	a;
@@ -118,7 +88,7 @@ int	ft_okko(int *j, int *g)
 	return (1);
 }
 
-int	ft_check(char **av, int **j, int *l, t_arg_info **opj)
+int	ft_check(char **av, int **j, int *l)
 {
 	int	d;
 	int	g;
@@ -127,20 +97,14 @@ int	ft_check(char **av, int **j, int *l, t_arg_info **opj)
 	*l = 0;
 	d = -1;
 	g = -1;
-	if (ft_chekine(av) == 1)
-		return (0);
-	if (ft_flagsplit(av, &g, &d, opj) == 0
-		&& ft_flagsplitx(av, &g, &d, opj) == 0)
-		if (ft_flag(av, &g, &d, opj) == 0)
-			return (0);
 	p[0] = d;
 	p[1] = g;
 	p[3] = 1;
 	p[4] = 0;
 	p[5] = 0;
-	if (ft_countingthenumberofdigits(av, l, j, p) == 0)
+	if (ft_parse_numbers(av, l, j, p) == 0)
 		return (0);
-	if (ft_okko(*j, l) == 0)
+	if (ft_check_duplicates(*j, l) == 0)
 		return (0);
 	return (1);
 }

@@ -45,17 +45,20 @@ typedef struct s_list
 	struct s_list	*prev;
 }	t_list;
 
-size_t	ft_strlen(char *str);
-int		run_checker(t_list **test, int i, char *l, t_list *stackb);
-int		ft_stratx(char **av, t_listx **ops, t_list **ii, t_list **timep);
+size_t	ft_strlen(char *s);
+int		run_checker(t_list **test, int i,
+			char *l, t_list *stackb);
+int		ft_parse_input(char **av, t_listx **ops,
+			t_list **stack_head, t_list **stack_tail);
 int		ft_strcmp(char *s1, char *s2);
 char	*newlinexx(char *str);
-void	ft_free_free(t_listx **ops, t_list **ii, int **l);
+void	ft_free_free(t_listx **ops, t_list **stack_head, int **l);
 int		ft_check(char **av, int **j, int *l);
-int		ft_atoix(char **str, int *a);
-int		ft_isalpha(int c);
-int		ft_ranklist(t_listx **ops, t_list **ii, t_list **timep);
-char	*ft_strjoin(t_chunk **re, t_chunk **tail, char *s2, ssize_t rd);
+int		ft_parse_number(char **str, int *a, int state[]);
+int		ft_is_invalid_char(int c);
+int		ft_ranklist(t_listx **ops, t_list **stack_head, t_list **stack_tail);
+char	*ft_strjoin(t_chunk **re, t_chunk **tail,
+			char *s2, ssize_t rd);
 void	*ft_calloc(size_t count, size_t size);
 void	*ft_free_chunks(t_chunk **head, char *v);
 char	*get_next_line(int fd);

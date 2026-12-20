@@ -32,7 +32,8 @@ static int	count_in_chunk(t_stack *stack, int min, int max)
 	return (count);
 }
 
-static void	push_to_b(t_stack **a, t_stack **b, t_rsra *rsra,
+static void	push_to_b(t_stack **a,
+		t_stack **b, t_rsra *rsra,
 		int *bounds)
 {
 	ft_push_b(b, a, rsra);
@@ -40,7 +41,8 @@ static void	push_to_b(t_stack **a, t_stack **b, t_rsra *rsra,
 		rotate_b(b, rsra);
 }
 
-static void	process_chunk(t_stack **a, t_stack **b, t_rsra *rsra,
+static void	process_chunk(t_stack **a,
+		t_stack **b, t_rsra *rsra,
 		int *bounds)
 {
 	int	pushed;
@@ -60,7 +62,8 @@ static void	process_chunk(t_stack **a, t_stack **b, t_rsra *rsra,
 	}
 }
 
-void	push_chunks(t_stack **a, t_stack **b, t_rsra *rsra, int size)
+void	push_chunks(t_stack **a, t_stack **b,
+		t_rsra *rsra, int size)
 {
 	int	chunks;
 	int	i;

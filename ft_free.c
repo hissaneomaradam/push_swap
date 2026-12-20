@@ -12,20 +12,20 @@
 
 #include "push_swap.h"
 
-static void	free_stack(t_stack **ii, int count)
+static void	free_stack(t_stack **stack_head, int count)
 {
-	t_stack	*i;
+	t_stack	*current_node;
 
-	if (!ii || !*ii)
+	if (!stack_head || !*stack_head)
 		return ;
-	(*ii)->prev->next = NULL;
-	while (*ii && count-- > 0)
+	(*stack_head)->prev->next = NULL;
+	while (*stack_head && count-- > 0)
 	{
-		i = (*ii)->next;
-		free(*ii);
-		*ii = i;
+		current_node = (*stack_head)->next;
+		free(*stack_head);
+		*stack_head = current_node;
 	}
-	*ii = NULL;
+	*stack_head = NULL;
 }
 
 static void	free_ops(t_arg_info **ops)
@@ -38,7 +38,7 @@ static void	free_ops(t_arg_info **ops)
 	*ops = NULL;
 }
 
-void	ft_free_free(t_arg_info **ops, t_stack **ii, int **l)
+void	ft_free_free(t_arg_info **ops, t_stack **stack_head, int **l)
 {
 	int	count;
 
@@ -50,6 +50,6 @@ void	ft_free_free(t_arg_info **ops, t_stack **ii, int **l)
 	count = 0;
 	if (ops && *ops)
 		count = (*ops)->size;
-	free_stack(ii, count);
+	free_stack(stack_head, count);
 	free_ops(ops);
 }

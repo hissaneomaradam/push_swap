@@ -12,7 +12,7 @@
 
 #include "checker_bonus.h"
 
-int	ft_choose(t_list **l)
+int	ft_run_checker(t_list **l)
 {
 	t_list	*stackb;
 	char	*ll;
@@ -31,7 +31,7 @@ int	ft_choose(t_list **l)
 	}
 }
 
-int	ft_chi(char **av)
+int	ft_check_empty_args(char **av)
 {
 	int	i;
 
@@ -50,15 +50,31 @@ int	ft_chi(char **av)
 	return (0);
 }
 
+static int	reject_blank_args(char **argv)
+{
+	while (*argv)
+	{
+		while (**argv == ' ' || (**argv >= 9 && **argv <= 13))
+			(*argv)++;
+		if (**argv == '\0')
+		{
+			write (2, "Error\n", 6);
+			return (1);
+		}
+		argv++;
+	}
+	return (0);
+}
+
 int	main(int ac, char **av)
 {
 	t_listx	*ops;
 	t_list	*l;
 	t_list	*time;
 
-	if (ac < 2)
+	if (ac < 2 || reject_blank_args(av))
 		return (0);
-	if (ft_chi(av))
+	if (ft_check_empty_args(av))
 	{
 		write(2, "Error\n", 6);
 		return (0);
@@ -68,9 +84,9 @@ int	main(int ac, char **av)
 		return (0);
 	l = NULL;
 	time = NULL;
-	if (ft_stratx(++av, &ops, &l, &time) == 1)
+	if (ft_parse_input(++av, &ops, &l, &time) == 1)
 	{
-		ft_choose(&l);
+		ft_run_checker(&l);
 	}
 	ft_free_free(&ops, &l, NULL);
 }

@@ -1,28 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_parameterc.c                                    :+:      :+:    :+:   */
+/*   ft_invalid_char_bonus.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 11:09:26 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/02 16:30:07 by bbenmoui         ###   ########.fr       */
+/*   Created: 2026/10/12 10:54:09 by bbenmoui          #+#    #+#             */
+/*   Updated: 2026/10/12 11:16:07 by bbenmoui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-int	reverse_rotate_a_and_b(t_list **heada, t_list **headb)
+int	ft_is_invalid_char(int c)
 {
-	if (heada && *heada && (*heada)->prev
-		&& headb && *headb && (*headb)->prev)
-	{
-		(*heada) = (*heada)->prev;
-		(*headb) = (*headb)->prev;
-		return (1);
-	}
-	else
-	{
-		return (0);
-	}
+	return ((c >= 'a' && c <= 'z')
+		|| (c >= 'A' && c <= 'Z')
+		|| (c == '+' || c == '-'
+			|| c == '*' || c == '/'));
 }
