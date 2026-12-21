@@ -332,8 +332,12 @@ authors and do not establish every individual edit or review.
 
 ### AI assistance
 
-For this revision, OpenAI ChatGPT assisted with English identifier and
-file renaming, matching declarations and Makefile references, writing
-this README, comparing builds, and testing example inputs. The original
-sorting, parsing and checker logic was retained. The examples of input
-validation failures above document tests performed during this revision.
+AI tools were used as supplementary resources throughout the project to support the development workflow and documentation process.
+
+Our use was mainly focused on:
+- Clarifying technical concepts and helping us better understand certain implementation choices.
+- Assisting with debugging approaches and interpreting compiler errors, warnings, and test results.
+- Improving the clarity, consistency, and structure of the project documentation.
+- Supporting the organization of the codebase, including naming conventions, file structure, and Makefile consistency.
+
+All implementation decisions, algorithm design, and project logic were reviewed and validated by the team. AI-generated suggestions were treated as references rather than accepted automatically.
