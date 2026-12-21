@@ -6,7 +6,7 @@ SRCS	= push_swap.c ft_atoi.c ft_number_validation.c ft_parse_args.c ft_parse_fla
 	  ft_stack_init.c ft_input.c ft_strcmp.c ft_bench.c ft_reverse_rotate.c ft_swap_push.c ft_rotate.c ft_complex.c\
 	  ft_push_a.c ft_adaptive.c ft_printf.c ft_putchar_fd.c ft_putnbr_fd.c ft_putptr_fd.c\
 	  ft_putnbr_base.c ft_putstr_fd.c ft_putunbr_fd.c ft_simple.c ft_helpers.c ft_simple_funcs.c \
-	  ft_free.c ft_medium.c ft_medium_funcs.c ft_medium_helpers.c ft_atoi_helper.c
+	  ft_free.c ft_medium.c ft_medium_funcs.c ft_medium_helpers.c ft_atoi_helper.c ft_sort_five.c
 
 SRCS_bonus	= checker_bonus.c ft_parse_number_bonus.c ft_parse_args_bonus.c ft_invalid_char_bonus.c ft_swap_push_bonus.c\
 	  ft_rotate_bonus.c ft_reverse_rotate_bonus.c ft_push_stack_bonus.c ft_stack_init_bonus.c ft_input_bonus.c ft_strcmp_bonus.c\

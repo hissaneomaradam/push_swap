@@ -22,6 +22,6 @@ int	sort_five(t_stack **stack_a, t_rsra *rsra)
 	else if (size <= 3)
 		return (sort_three(stack_a, rsra));
 	else
-		ft_simple(stack_a, rsra);
+		return (ft_simple(stack_a, rsra));
 	return (1);
 }

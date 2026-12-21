@@ -68,7 +68,6 @@ int		ft_putunbr_fd(unsigned int nb, int fd);
 int		ft_puthex_fd(char a, unsigned long l, int fd);
 int		ft_putptr_fd(char a, void *p, int fd);
 int		ft_putstr_fd(char *s, int fd);
-char	**ft_split(char const *s, char c);
 int		ft_atoi(char **str, int *number, int parse_state[], long number_value);
 int		ft_is_invalid_char(int c);
 int		ft_skip_strategy_flag(char ***av, int p[]);
@@ -114,9 +113,8 @@ void	rotate_to_max(t_stack **stack_b, t_rsra *rsra);
 int		pushb_first_two(t_stack **stack_a,
 			t_stack **stack_b, t_rsra *rsra);
 void	get_min_max(t_stack *stack, int *min, int *max);
-void	ft_free_free(t_arg_info **ops, t_stack **stack_head, int **l);
 int		in_pos(t_stack *curr, int rank);
-void	sort_three(t_stack **stack_a, t_rsra *rsra);
+int		sort_three(t_stack **stack_a, t_rsra *rsra);
 int		calculate_chunks(int size);
 int		ft_chunk_size(int size, int chunks);
 void	push_chunks(t_stack **a, t_stack **b,
@@ -127,5 +125,6 @@ int		ft_medium(t_stack **stack_a, t_rsra *rsra);
 void	push_chunks(t_stack **a, t_stack **b, t_rsra *rsra,
 			int size);
 int		ft_get_sign(char **str, int *sign);
+int		sort_five(t_stack **stack_a, t_rsra *rsra);
 
 #endif

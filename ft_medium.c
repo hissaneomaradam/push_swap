@@ -72,6 +72,8 @@ int	ft_medium(t_stack **stack_a, t_rsra *rsra)
 
 	stack_b = NULL;
 	size = ft_stack_size(*stack_a);
+	if (size <= 5)
+		return (sort_five(stack_a, rsra));
 	push_chunks(stack_a, &stack_b, rsra, size);
 	push_back_to_a(stack_a, &stack_b, rsra, size);
 	return (0);

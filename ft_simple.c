@@ -6,7 +6,7 @@
 /*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 05:37:19 by ohissane          #+#    #+#             */
-/*   Updated: 2026/12/15 15:35:44 by ohissane         ###   ########.fr       */
+/*   Updated: 2026/12/21 22:17:57 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static int	insert_b(t_stack **stack_a,
 	return (1);
 }
 
-void	sort_three(t_stack **stack_a, t_rsra *rsra)
+int	sort_three(t_stack **stack_a, t_rsra *rsra)
 {
 	int	first;
 	int	second;
@@ -73,6 +73,7 @@ void	sort_three(t_stack **stack_a, t_rsra *rsra)
 		rotate_a(stack_a, rsra);
 	else if (first < second && second > third && first > third)
 		reverse_rotate_a(stack_a, rsra);
+	return (1);
 }
 
 static int	simple_sort(t_stack **stack_a, t_rsra *rsra)
@@ -100,14 +101,7 @@ int	ft_simple(t_stack **stack_a, t_rsra *rsra)
 	if (!stack_a || !*stack_a || !rsra)
 		return (0);
 	size = ft_stack_size(*stack_a);
-	if (size < 2)
-		return (1);
-	if (size == 2)
-		return (sort_two(stack_a, rsra));
-	if (size == 3)
-	{
-		sort_three(stack_a, rsra);
-		return (1);
-	}
+	if (size <= 5)
+		return (sort_five(stack_a, rsra));
 	return (simple_sort(stack_a, rsra));
 }
