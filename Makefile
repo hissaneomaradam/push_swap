@@ -17,7 +17,7 @@ OBJS	= $(SRCS:.c=.o)
 OBJS_bonus	= $(SRCS_bonus:.c=.o)
 
 CC		= cc
-FLAGS	= -Wall -Wextra -Werror -g
+FLAGS	= -Wall -Wextra -Werror -g3 -fsanitize=address
 RM		= rm -f
 
 all: $(NAME)

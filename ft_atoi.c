@@ -88,7 +88,7 @@ int	ft_atoi(char **str, int *number, int parse_state[], long number_value)
 
 int	ft_parse_number(char **str, int *number, int parse_state[])
 {
-	if (*str == NULL)
+	if (*str == NULL || **str == '.')
 		return (0);
 	parse_state[2] = 0;
 	if (parse_state[0] == -1 && parse_state[1] == -1)
