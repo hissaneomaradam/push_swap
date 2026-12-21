@@ -19,9 +19,9 @@ int	sort_five(t_stack **stack_a, t_rsra *rsra)
 	size = ft_stack_size(*stack_a);
 	if (size == 2)
 		return (ft_swap_a(stack_a, rsra));
-	else if (size <= 3)
+	else if (size == 3)
 		return (sort_three(stack_a, rsra));
 	else
-		return (ft_simple(stack_a, rsra));
+		return (simple_sort(stack_a, rsra));
 	return (1);
 }

@@ -126,5 +126,6 @@ void	push_chunks(t_stack **a, t_stack **b, t_rsra *rsra,
 			int size);
 int		ft_get_sign(char **str, int *sign);
 int		sort_five(t_stack **stack_a, t_rsra *rsra);
+int		simple_sort(t_stack **stack_a, t_rsra *rsra);
 
 #endif

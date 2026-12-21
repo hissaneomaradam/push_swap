@@ -61,12 +61,12 @@ int	ft_putnbrf_fd(double nb, int fd)
 	fk = ft_putnbr_fd(before, fd);
 	if (fk == -1)
 		return (-1);
-	if (write(fd, ".", fd) == -1)
+	if (write(fd, ".", 1) == -1)
 		return (-1);
 	fk++;
 	after = (int)d % 100;
 	if (after < 10)
-		if (write(fd, "0", fd) == -1)
+		if (write(fd, "0", 1) == -1)
 			return (-1);
 	fk++;
 	s = ft_putnbr_fd(after, fd);

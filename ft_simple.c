@@ -76,7 +76,7 @@ int	sort_three(t_stack **stack_a, t_rsra *rsra)
 	return (1);
 }
 
-static int	simple_sort(t_stack **stack_a, t_rsra *rsra)
+int	simple_sort(t_stack **stack_a, t_rsra *rsra)
 {
 	t_stack	*stack_b;
 
