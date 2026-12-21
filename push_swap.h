@@ -126,5 +126,6 @@ int		is_in_chunk(t_stack *stack, int min, int max);
 int		ft_medium(t_stack **stack_a, t_rsra *rsra);
 void	push_chunks(t_stack **a, t_stack **b, t_rsra *rsra,
 			int size);
+int		ft_get_sign(char **str, int *sign);
 
 #endif

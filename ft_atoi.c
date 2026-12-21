@@ -6,7 +6,7 @@
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 10:56:03 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/10/19 19:21:43 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:54:25 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,32 +28,10 @@ static int	ft_check_int_limit(long number_value, int sign, char **str)
 	return (1);
 }
 
-int	ft_atoi_empty(int *state, char **x, int i)
+int	ft_atoi_empty(int *state, int i)
 {
 	if (i == 1)
 		state[2] = -1;
-	else
-	{
-		if (**x == '-')
-		{
-			(*x)++;
-			if (!(**x >= '0' && **x <= '9'))
-			{
-				(*x)--;
-				return (0);
-			}
-		}
-		if (**x == '+')
-		{
-			(*x)++;
-			if (!(**x >= '0' && **x <= '9'))
-			{
-				(*x)--;
-				return (0);
-			}
-		}
-		return (1);
-	}
 	return (0);
 }
 
@@ -65,12 +43,10 @@ int	ft_atoi(char **str, int *number, int parse_state[], long number_value)
 	while (**str == ' ' || (**str >= 9 && **str <= 13))
 		(*str)++;
 	if (**str == '\0')
-		return (ft_atoi_empty(parse_state, NULL, 1));
-	if (ft_atoi_empty(NULL, str, 0) && (**str == '+' || **str == '-'))
+		return (ft_atoi_empty(parse_state, 1));
+	if (!ft_get_sign(str, &sign))
 	{
-		if (**str == '-')
-			sign = sign * -1;
-		(*str)++;
+		return (0);
 	}
 	while (**str >= '0' && **str <= '9')
 	{
