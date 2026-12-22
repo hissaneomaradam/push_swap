@@ -6,29 +6,33 @@
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 13:58:22 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/19 13:58:24 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:03:10 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-int	ft_run_checker(t_list **l)
+int	ft_run_checker(t_list **l, int i)
 {
 	t_list	*stackb;
 	char	*ll;
 
 	stackb = NULL;
 	ll = NULL;
-	if (run_checker(l, -1, ll, stackb) == 1)
+	i = run_checker(l, -1, ll, stackb);
+	if (i == 1)
 	{
 		write(1, "OK", 2);
 		return (1);
 	}
-	else
+	else if (i != -1)
 	{
 		write(1, "KO", 2);
 		return (0);
 	}
+	else
+		write(2, "Error\n", 6);
+	return (0);
 }
 
 int	ft_check_empty_args(char **av)
@@ -86,7 +90,7 @@ int	main(int ac, char **av)
 	time = NULL;
 	if (ft_parse_input(++av, &ops, &l, &time) == 1)
 	{
-		ft_run_checker(&l);
+		ft_run_checker(&l, 0);
 	}
 	ft_free_free(&ops, &l, NULL);
 }

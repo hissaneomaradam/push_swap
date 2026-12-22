@@ -6,7 +6,7 @@
 /*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 12:49:05 by ohissane          #+#    #+#             */
-/*   Updated: 2026/12/15 12:49:05 by ohissane         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:05:00 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ int	ft_parse_input(char **av, t_arg_info **ops,
 		if ((*ops)->disorder_ratio == 0 && (*ops)->bench == 1)
 			ft_print_empty_bench(ops);
 		if ((*ops)->disorder_ratio == 0)
-			exit_succ();
+			return (0);
 	}
 	if (ft_ranklist(ops, stack_head, stack_tail) == 0)
 		exit_succ();

@@ -6,7 +6,7 @@
 /*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:17:17 by bbenmoui          #+#    #+#             */
-/*   Updated: 2026/12/19 12:47:42 by bbenmoui         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:01:18 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,7 @@ int	run_checker(t_list **test, int i, char *l, t_list *stackb)
 			if (execute_instruction(test, &stackb, l) == -1)
 			{
 				free_checker_data(test, &stackb, &l, stackb);
-				ft_exit_error();
+				return (-1);
 			}
 		}
 		free (l);
