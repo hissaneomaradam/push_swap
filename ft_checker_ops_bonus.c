@@ -115,8 +115,7 @@ int	run_checker(t_list **test, int i, char *l, t_list *stackb)
 			if (execute_instruction(test, &stackb, l) == -1)
 			{
 				free_checker_data(test, &stackb, &l, stackb);
-				write (2, "Error\n", 6);
-				exit(0);
+				ft_exit_error();
 			}
 		}
 		free (l);

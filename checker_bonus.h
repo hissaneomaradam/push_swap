@@ -74,5 +74,6 @@ int		reverse_rotate_a(t_list **heada);
 int		reverse_rotate_a_and_b(t_list **heada, t_list **headb);
 int		reverse_rotate_b(t_list **headb);
 int		ft_push_ax(t_list **heada, t_list **headb);
+void	ft_exit_error(void);
 
 #endif

@@ -14,15 +14,12 @@
 
 int	reverse_rotate_a_and_b(t_list **heada, t_list **headb)
 {
-	if (heada && *heada && (*heada)->prev
-		&& headb && *headb && (*headb)->prev)
-	{
-		(*heada) = (*heada)->prev;
-		(*headb) = (*headb)->prev;
-		return (1);
-	}
-	else
-	{
-		return (0);
-	}
+	int	rotated;
+
+	rotated = 0;
+	if (reverse_rotate_a(heada))
+		rotated++;
+	if (reverse_rotate_b(headb))
+		rotated++;
+	return (rotated);
 }

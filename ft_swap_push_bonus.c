@@ -54,29 +54,14 @@ int	ft_swap_b(t_list **head)
 
 int	ft_swap_a_and_swap_b(t_list **heada, t_list **headb)
 {
-	int	j;
-	int	h;
+	int	swapped;
 
-	j = 0;
-	h = 0;
-	if (heada && *heada && (*heada)->next && headb
-		&& *headb && (*headb)->next)
-	{
-		j = (*heada)->i;
-		h = (*heada)->rank;
-		(*heada)->i = (*heada)->next->i;
-		(*heada)->rank = (*heada)->next->rank;
-		(*heada)->next->i = j;
-		(*heada)->next->rank = h;
-		j = (*headb)->i;
-		h = (*headb)->rank;
-		(*headb)->i = (*headb)->next->i;
-		(*headb)->rank = (*headb)->next->rank;
-		(*headb)->next->i = j;
-		(*headb)->next->rank = h;
-		return (1);
-	}
-	return (0);
+	swapped = 0;
+	if (ft_swap_b(headb))
+		swapped++;
+	if (ft_swap_a(heada))
+		swapped++;
+	return (swapped);
 }
 
 int	ft_push_a(t_list **heada, t_list **headb)

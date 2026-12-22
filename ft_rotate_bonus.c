@@ -40,17 +40,14 @@ int	rotate_b(t_list **headb)
 
 int	rotate_a_and_b(t_list **heada, t_list **headb)
 {
-	if (heada && *heada && (*heada)->next
-		&& headb && *headb && (*headb)->next)
-	{
-		(*heada) = (*heada)->next;
-		(*headb) = (*headb)->next;
-		return (1);
-	}
-	else
-	{
-		return (0);
-	}
+	int	rotated;
+
+	rotated = 0;
+	if (rotate_b(headb))
+		rotated++;
+	if (rotate_a(heada))
+		rotated++;
+	return (rotated);
 }
 
 int	reverse_rotate_a(t_list **heada)
